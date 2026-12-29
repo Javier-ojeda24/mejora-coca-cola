@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coca-Cola Argentina · Boceto 02 Transición de panel</title>
+<style>
+{{INCLUDE:shared/common.css}}
+:root{--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ink:#fff;--out:cubic-bezier(.22,.8,.3,1)}
+body{font-family:var(--sans);background:#f3efe9;color:#111;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* ===== STAGE ===== */
+.stage{position:relative;height:900px;overflow:hidden;background:#ea0000;user-select:none;touch-action:pan-y}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden;color:var(--si)}
+.slide.on{visibility:visible}
+.slide .layer{position:absolute;inset:0}
+.word{display:grid;place-items:center;z-index:1}
+.word span{margin-top:-90px!important;font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Heavy",system-ui,sans-serif;text-transform:uppercase;white-space:nowrap;line-height:.8;color:var(--si);opacity:.95;margin-top:-30px}
+.shadow{z-index:2}.shadow i{position:absolute;left:50%;bottom:190px;width:340px;height:34px;margin-left:-170px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.3),transparent)}
+.bottle{z-index:3;display:grid;place-items:center}
+.bottle img{height:540px;width:auto;filter:drop-shadow(0 30px 26px rgba(0,0,0,.28));margin-top:-20px;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -14px;rotate:1deg}}
+.bits{z-index:4;pointer-events:none}
+.bit{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.85),rgba(255,255,255,.18) 58%,rgba(255,255,255,.04) 70%);border:1.5px solid rgba(255,255,255,.55);animation:bob var(--bd) ease-in-out var(--bl) infinite alternate}
+.bit.blur{filter:blur(8px)}
+@keyframes bob{from{translate:0 -10px;scale:1}to{translate:0 12px;scale:1.06}}
+/* UI */
+.ui{position:absolute;inset:0;z-index:20;pointer-events:none;color:var(--ink);transition:color .5s}
+.ui a,.ui button{pointer-events:auto}
+.top{position:absolute;left:44px;right:44px;top:24px;display:flex;align-items:center}
+.wm{display:block;width:120px;height:40px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.tabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:44px}
+.tab{position:relative;padding:8px 2px;font-weight:600;font-size:18px;opacity:.78;transition:opacity .3s}
+.tab:hover,.tab[aria-current="true"]{opacity:1}
+.ul{position:absolute;left:0;top:100%;height:3px;border-radius:2px;background:currentColor;transition:transform .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1)}
+.acc{margin-left:auto;display:flex;align-items:center;gap:22px;font-weight:600}
+.acc a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.buy{background:var(--ink);color:var(--si2,#ea0000);padding:0 24px;border-radius:999px;font-weight:800;transition:background .5s,color .5s}
+.buy:hover{transform:translateY(-2px)}
+.bot{position:absolute;left:0;right:0;bottom:26px;display:grid;justify-items:center;gap:6px;text-align:center}
+.nm{font-weight:800;font-size:22px;letter-spacing:.02em}
+.tg{font-size:16px;opacity:.9;max-width:44ch}
+.cta{margin-top:8px;display:inline-flex;align-items:center;min-height:48px;padding:0 6px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid currentColor}
+.arrow{position:absolute;bottom:34px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;transition:background .3s,color .3s,transform .3s}
+.arrow:hover{background:var(--ink);color:var(--si2,#000);transform:scale(1.08)}
+.arrow svg{width:26px;height:26px}.arrow.p{left:40px}.arrow.p svg{transform:rotate(180deg)}.arrow.n{right:40px}
+.dots{position:absolute;right:44px;top:50%;transform:translateY(-50%);display:grid;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:transform .3s,background .3s;pointer-events:auto;padding:0}
+.dot[aria-current="true"]{background:currentColor;transform:scale(1.5)}
+.dots{display:none}
+/* ===== BENTO ===== */
+.wrap{max-width:1296px;margin:0 auto;padding:0 24px}
+.hd{padding:110px 0 36px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+.hd h2{font-size:clamp(44px,6vw,92px);line-height:.92;letter-spacing:-.045em;font-weight:900}
+.hd p{max-width:34ch;color:#4f4f4f;font-size:18px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:18px;perspective:1400px}
+.tile{--rx:0deg;--ry:0deg;position:relative;border-radius:30px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out,box-shadow .4s;box-shadow:0 18px 34px -26px rgba(0,0,0,.5)}
+.tile:hover{box-shadow:0 36px 56px -30px rgba(0,0,0,.55)}
+.tile>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--out);z-index:0}
+.tile:hover>img.bg{transform:scale(1.07)}
+.tile>*:not(.bg){position:relative;z-index:1}
+.tile h3{font-size:clamp(26px,2.6vw,40px);line-height:1;letter-spacing:-.03em;font-weight:900}
+.tile p{margin-top:8px;font-size:17px;max-width:30ch}
+.t-comprar{grid-column:span 5;grid-row:span 2;background:#ea0000;color:#fff;justify-content:space-between}
+.t-comprar ul{list-style:none;padding:0;display:grid;gap:10px}
+.t-comprar li a{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 20px;border-radius:16px;background:rgba(255,255,255,.14);text-decoration:none;font-weight:700;transition:background .25s,transform .3s}
+.t-comprar li a:hover{background:#fff;color:#ea0000;transform:translateX(6px)}
+.t-comprar small{display:block;font-weight:500;opacity:.9;font-size:14px}
+.t-vasos{grid-column:span 4;grid-row:span 2;color:#fff}
+.t-regalo{grid-column:span 3;grid-row:span 2;color:#fff;background:#222}
+.t-regalo>img.bg{filter:grayscale(1) brightness(.45)}.t-regalo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 65%);z-index:0}
+.t-comidas{grid-column:span 7;grid-row:span 2;color:#fff}
+.t-comidas::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.45) 38%,transparent 70%);z-index:1;pointer-events:none}.t-comidas>*:not(.bg){z-index:2}
+.t-studio{grid-column:span 5;grid-row:span 2;background:#000;color:#fff;flex-direction:row;align-items:center;gap:24px;justify-content:flex-start}
+.t-studio img{width:210px;height:210px;border-radius:22px;object-fit:cover;flex:none;transition:transform .8s var(--out)}
+.t-studio:hover img{transform:rotate(-4deg) scale(1.05)}
+.t-imp{grid-column:span 12;grid-row:span 1;background:#fff;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:0 32px}
+.t-imp a{display:inline-flex;align-items:center;gap:12px;min-height:56px;font-weight:800;font-size:clamp(18px,2vw,28px);text-decoration:none;letter-spacing:-.02em;padding:0 14px;border-radius:999px;transition:background .25s,color .25s}
+.t-imp a:hover{background:#111;color:#fff}
+.t-imp b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6c6c6c}
+.chip{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#fff;color:#111;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.cbtn{margin-top:14px;align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:#111;font-weight:800;text-decoration:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.cbtn:hover{transform:scale(1.06)}
+.cbtn.red{background:#ea0000;color:#fff}
+/* marcas */
+.marq{margin:110px 0 0;background:#111;padding:34px 0;overflow:hidden}
+.marq__t{display:flex;gap:70px;width:max-content;animation:mq 30s linear infinite;align-items:center}
+.marq__t img{height:70px;width:auto;filter:brightness(0) invert(1);opacity:.9}
+.marq__t img.col{filter:none;height:80px;background:#fff;border-radius:50%;padding:8px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.js [data-reveal]{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .8s var(--out),transform .9s var(--out);transition-delay:calc(var(--ri,0)*80ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-reveal]{opacity:1;transform:none}}
+@media (max-width:900px){.stage{height:760px}.tabs{top:56px;gap:16px;font-size:14px}.tab{font-size:14px}.bottle img{height:430px}.top{left:16px;right:16px}.acc a:not(.buy){display:none}.bento{grid-template-columns:1fr;grid-auto-rows:auto}.tile{grid-column:auto!important;grid-row:auto!important;min-height:260px}.t-studio{flex-direction:column;align-items:flex-start}.t-imp{flex-direction:column;align-items:flex-start;padding:24px}.hd{flex-direction:column;align-items:start}.arrow{bottom:12px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<main id="main">
+<section class="stage" id="stage" aria-roledescription="carrusel" aria-label="Productos">
+ <div class="ui" id="ui">
+  <div class="top">
+   <a href="https://www.coca-cola.com/ar/es" aria-label="Coca-Cola Argentina, inicio" style="color:inherit"><span class="wm" role="img" aria-label="Coca-Cola" style="--m:url({{IMG:logo-cocacola.svg}})"></span></a>
+   <div class="tabs" id="tabs" role="tablist" aria-label="Marcas"><span class="ul" id="ul"></span></div>
+   <div class="acc"><a href="https://www.coca-cola.com/ar/es">Registrate</a><a class="buy" id="buy" href="https://tienda.coca-cola.com.ar/">Comprar</a></div>
+  </div>
+  <div class="bot"><div class="nm" id="nm"></div><div class="tg" id="tg"></div><a class="cta" id="cta" href="https://tienda.coca-cola.com.ar/">Comprar ahora</a></div>
+  <button class="arrow p" type="button" id="prev" aria-label="Producto anterior"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h20M16 6l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="arrow n" type="button" id="next" aria-label="Producto siguiente"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14h20M16 6l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ </div>
+</section>
+
+<div class="wrap">
+ <div class="hd"><h2 data-reveal>Todo en<br>un vistazo</h2><p data-reveal>Comprar, promociones vigentes y terminadas, comidas, música e impacto: cada cosa en su lugar y sin carrusel que esconda mensajes.</p></div>
+ <div class="bento">
+  <section class="tile t-comprar" data-reveal aria-labelledby="b1">
+   <div><span class="chip">Comprar</span><h3 id="b1">Pedí Coca‑Cola<br>donde estés</h3></div>
+   <ul>
+    <li><a href="https://tienda.coca-cola.com.ar/"><span>Tienda online<small>tienda.coca-cola.com.ar</small></span><span aria-hidden="true">→</span></a></li>
+    <li><a href="https://www.coca-cola.com/ar/es/offerings/links-a-tiendas"><span>Tiendas<small>Jumbo · Disco · Vea y más</small></span><span aria-hidden="true">→</span></a></li>
+    <li><a href="https://tienda.coca-cola.com.ar/benedictino?_q=benedictino&amp;map=ft"><span>Coca‑Cola en tu casa<small>Solo Córdoba</small></span><span aria-hidden="true">→</span></a></li>
+   </ul>
+  </section>
+  <a class="tile t-vasos" data-reveal href="https://www.coca-cola.com/ar/es/offerings/navidad/promo-vasos" aria-label="Promo Vasos: Coleccionalos y disfrutá las fiestas"><img class="bg" src="{{IMG:promo-vasos.jpg}}" alt="Dos vasos Coca-Cola coleccionables. Promo Vasos: coleccionalos y disfrutá las fiestas" style="object-position:30% 40%"><span class="cbtn" style="margin-top:auto">Conseguí los tuyos</span></a>
+  <a class="tile t-regalo" data-reveal href="https://elregalomasesperado.coca-cola.com" aria-label="El Regalo Más Esperado, finalizada. Conocé a los ganadores"><img class="bg" src="{{IMG:promo-regalo.png}}" alt="Promoción El Regalo Más Esperado, finalizada"><span class="chip" style="margin-top:auto">Finalizada</span><p style="margin:0 0 4px;text-shadow:0 2px 10px #000">¡La promoción llegó a su fin! Pero todavía podés canjear tus premios.</p><span class="cbtn">Conocé a los ganadores</span></a>
+  <a class="tile t-comidas" data-reveal href="https://www.coca-cola.com/ar/es/offerings/coca-cola-y-tus-comidas"><img class="bg" src="{{IMG:hero-comidas.jpg}}" alt=""><h3>El resto puede esperar</h3><p>Lo ‘urgente’ puede esperar, disfrutar juntos no</p><span class="cbtn red">Descubrir</span></a>
+  <a class="tile t-studio" data-reveal href="https://www.coca-cola.com/ar/es/offerings/coke-studio"><img src="{{IMG:coke-studio.jpg}}" alt="Coke Studio y Lollapalooza Argentina"><div><span class="chip">Experiencia Coca‑Cola Argentina</span><h3>Coke Studio</h3><p>Te traemos lo mejor de la música. Sesiones exclusivas, colaboraciones únicas y más.</p><span class="cbtn red">Explorar</span></div></a>
+  <section class="tile t-imp" data-reveal aria-label="Impacto"><b>Impacto</b><a href="https://www.coca-cola.com/ar/es/sustainability">Sustentabilidad <span aria-hidden="true">↗</span></a><a href="https://www.coca-cola.com/ar/es/social">Social <span aria-hidden="true">↗</span></a><a href="https://www.coca-cola.com/ar/es/sustainability/aliados">Aliados por el agua <span aria-hidden="true">↗</span></a></section>
+ </div>
+</div>
+
+<section class="marq" aria-label="Nuestras marcas"><div class="marq__t" id="marq">
+ <img class="col" src="{{IMG:coca-cola-logo-arg.png}}" alt="Coca-Cola"><img class="col" src="{{IMG:fanta_logo.png}}" alt="Fanta"><img class="col" src="{{IMG:sprite-logo.png}}" alt="Sprite"><img class="col" src="{{IMG:Logo_Schweppes.png}}" alt="Schweppes"><img class="col" src="{{IMG:ades_logo_enhanced.png}}" alt="Ades"><img class="col" src="{{IMG:logo_pwd.png}}" alt="Powerade"><img class="col" src="{{IMG:smartwater-logo_750x750.png}}" alt="Smartwater">
+ <img class="col" src="{{IMG:coca-cola-logo-arg.png}}" alt="" aria-hidden="true"><img class="col" src="{{IMG:fanta_logo.png}}" alt="" aria-hidden="true"><img class="col" src="{{IMG:sprite-logo.png}}" alt="" aria-hidden="true"><img class="col" src="{{IMG:Logo_Schweppes.png}}" alt="" aria-hidden="true"><img class="col" src="{{IMG:ades_logo_enhanced.png}}" alt="" aria-hidden="true"><img class="col" src="{{IMG:logo_pwd.png}}" alt="" aria-hidden="true"><img class="col" src="{{IMG:smartwater-logo_750x750.png}}" alt="" aria-hidden="true">
+</div></section>
+</main>
+{{INCLUDE:shared/footer.html}}
+<script>
+{{INCLUDE:shared/products.js}}
+{{INCLUDE:shared/base.js}}
+(function(){
+ const stage=$("#stage"),ui=$("#ui"),tabsEl=$("#tabs"),ul=$("#ul");
+ let cur=0,busy=false,last=Date.now();
+ const slides=PRODUCTS.map((p,i)=>{
+  const s=document.createElement("div");s.className="slide"+(i===0?" on":"");s.style.background=p.bg;s.style.setProperty("--si",p.ink);
+  s.innerHTML='<div class="layer word"><span></span></div><div class="layer shadow"><i></i></div><div class="layer bottle"><img alt="Botella '+p.name+'" src="'+p.img+'"></div><div class="layer bits"></div>';
+  const wsp=$(".word span",s);wsp.textContent=p.big;
+  const bits=$(".bits",s);
+  const defs=[[300,250,92,0],[1120,230,70,0],[250,560,60,0],[1220,540,84,0],[1000,640,46,0],[420,150,40,0],[-30,560,230,1],[1290,40,190,1]];
+  defs.forEach(([x,y,d,b])=>{const e=document.createElement("i");e.className="bit"+(b?" blur":"");e.style.cssText=`left:${x}px;top:${y}px;width:${d}px;height:${d}px;--bd:${(3.2+Math.random()*1.8).toFixed(1)}s;--bl:${(-Math.random()*4).toFixed(1)}s`;bits.appendChild(e)});
+  stage.insertBefore(s,ui);return s;
+ });
+ function fit(){slides.forEach((s,i)=>{const w=$(".word span",s);const max=Math.min(520,innerWidth<900?220:520);w.style.fontSize=max+"px";const lim=stage.clientWidth*0.92;if(w.scrollWidth>lim)w.style.fontSize=Math.floor(max*lim/w.scrollWidth)+"px"})}
+ BRANDS.forEach((b,i)=>{const t=document.createElement("button");t.type="button";t.className="tab";t.setAttribute("role","tab");t.textContent=b.name;t.onclick=()=>{go(PRODUCTS.findIndex(p=>p.b===i),i>PRODUCTS[cur].b?1:-1);poke()};tabsEl.insertBefore(t,ul)});
+ function setUI(i){
+  const p=PRODUCTS[i];ui.style.setProperty("--ink",p.ink);ui.style.setProperty("--si2",p.bg);ui.style.color=p.ink;
+  $("#nm").textContent=p.name;$("#tg").textContent=p.tag+" · "+p.desc;
+  $$(".tab",tabsEl).forEach((t,k)=>t.setAttribute("aria-current",k===p.b));
+  const t=$$(".tab",tabsEl)[p.b];ul.style.width=t.offsetWidth+"px";ul.style.transform="translateX("+t.offsetLeft+"px)";
+  $(".buy").style.background=p.ink;$(".buy").style.color=p.bg;
+ }
+ // measured coverage curve (ease with long soft settle)
+ const T=[0,.031,.134,.206,.278,.34,.412,.485,.546,.583,.62,.69,.79,.85,.93,1],C=[0,.006,.012,.023,.047,.07,.105,.158,.246,.55,.825,.9,.94,.956,.975,1];
+ const sm=k=>k*k*(3-2*k);
+ function cover(t){for(let i=1;i<T.length;i++){if(t<=T[i]){const k=(t-T[i-1])/(T[i]-T[i-1]);return C[i-1]+(C[i]-C[i-1])*sm(k)}}return 1}
+ const FACT={word:.40,shadow:.30,bottle:.15,bits:.55};
+ function go(n,dir){
+  n=(n+PRODUCTS.length)%PRODUCTS.length;if(n===cur||busy)return;
+  dir=dir||1;
+  setUI(n);
+  const A=slides[cur],B=slides[n];
+  if(RM){A.classList.remove("on");B.classList.add("on");cur=n;return}
+  busy=true;B.classList.add("on");B.style.zIndex=1;A.style.zIndex=2;
+  const W=stage.clientWidth,dur=970,t0=performance.now();
+  const lay=(s,c)=>$$(".layer",s).forEach(l=>{const k=["word","shadow","bottle","bits"].find(x=>l.classList.contains(x));l.style.transform=c(k)});
+  function frame(now){
+   const t=(now-t0)/dur,c=cover(Math.min(1,t));
+   A.style.clipPath=dir>0?`inset(0 ${c*100}% 0 0)`:`inset(0 0 0 ${c*100}%)`;
+   lay(A,k=>`translateX(${-dir*c*.14*W}px)`);
+   const kk=clamp((t-.5)/.42,0,1),e=1-(1-kk)*(1-kk);
+   lay(B,k=>`translateX(${dir*(1-e)*FACT[k]*W}px)`);
+   if(t<1.0||kk<1){requestAnimationFrame(frame)}else{
+    A.classList.remove("on");A.style.clipPath="";A.style.zIndex="";B.style.zIndex="";lay(A,()=>"");lay(B,()=>"");cur=n;busy=false}
+  }
+  requestAnimationFrame(frame);cur=cur; setTimeout(()=>{},0);
+  // mark current at end of animation (handled in frame)
+ }
+ function poke(){last=Date.now()}
+ $("#prev").onclick=()=>{go(cur-1,-1);poke()};$("#next").onclick=()=>{go(cur+1,1);poke()};
+ addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(cur+1,1);poke()}if(e.key==="ArrowLeft"){go(cur-1,-1);poke()}});
+ let sx=null;stage.addEventListener("pointerdown",e=>{sx=e.clientX});addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>45){go(cur+(dx<0?1:-1),dx<0?1:-1);poke()}});
+ if(!RM) setInterval(()=>{if(!document.hidden&&Date.now()-last>6000&&!busy){go(cur+1,1)}},3200);
+ // opening sequence
+ fit();setUI(0);addEventListener("resize",()=>{fit();setUI(cur)});
+ if(!RM){const s=slides[0];$$(".layer",s).forEach(l=>{const k=["word","shadow","bottle","bits"].find(x=>l.classList.contains(x));l.animate([{transform:`translateX(${FACT[k]*stage.clientWidth}px)`},{transform:"none"}],{duration:900,easing:"cubic-bezier(.22,.8,.3,1)"})});
+  $$(".top > *, .bot, .arrow",ui).forEach((e,i)=>e.animate([{opacity:0,translate:"0 14px"},{opacity:1,translate:"0 0"}],{duration:1000,delay:250+i*80,easing:"cubic-bezier(.22,.8,.3,1)",fill:"backwards"}))}
+ reveal();tilt(".tile");
+})();
+</script>
+</body>
+</html>

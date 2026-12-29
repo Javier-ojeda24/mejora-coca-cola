@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coca-Cola Argentina · Boceto 01 Selector a pantalla completa</title>
+<style>
+{{INCLUDE:shared/common.css}}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#ea0000}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --glow{syntax:'<color>';inherits:true;initial-value:#ff4d4d}
+:root{--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--disp:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Heavy",system-ui,sans-serif;--boing:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,.8,.3,1)}
+body{font-family:var(--sans);color:#0b0b0b;background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .3s var(--boing),background .2s,color .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}.btn:active{transform:scale(.98)}
+.btn--ink{background:var(--ink);color:var(--bg)}
+.btn--red{background:#ea0000;color:#fff}.btn--red:hover{background:#b80000}
+.btn--line{border:2px solid currentColor}
+/* header over hero */
+.nav{position:absolute;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:18px max(40px,calc((100% - 1280px)/2));color:var(--ink);transition:color .7s}
+.nav img{height:42px;width:auto}
+.nav ul{list-style:none;padding:0;display:flex;align-items:center;gap:6px}
+.nav a.l{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-weight:700;text-decoration:none;border-radius:999px}
+.nav a.l:hover{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.wm{display:block;width:114px;height:38px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+/* ============ SELECTOR ============ */
+.pick{--bg:#ea0000;--ink:#fff;--glow:#ff4d4d;position:relative;overflow:hidden;color:var(--ink);height:920px;
+ background:radial-gradient(40% 52% at 50% 60%,color-mix(in srgb,var(--glow) 58%,#fff 24%),transparent 72%),var(--bg);
+ transition:--bg .7s var(--ease),--ink .7s var(--ease),--glow .7s var(--ease)}
+.pick::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+.pick__big{position:absolute;left:0;right:0;top:58%;transform:translateY(-50%);z-index:0;pointer-events:none;text-align:center;white-space:nowrap;font-family:var(--disp);text-transform:uppercase;line-height:.8;letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) 14%,transparent);padding:0 24px}
+.pick__big span{display:inline-block;transition:opacity .35s,transform .6s var(--ease)}
+.pick__big.is-swap span{opacity:0;transform:translateY(16%)}
+.pick__inner{position:relative;z-index:2;max-width:1360px;margin:0 auto;padding:116px 40px 0;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,460px) minmax(0,1fr);grid-template-areas:"head head head" "info stage rail";grid-template-rows:auto 1fr;column-gap:48px;row-gap:16px;align-items:center}
+.pick__head{grid-area:head;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:8px}
+.pick__title{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(48px,6vw,92px);line-height:.9;letter-spacing:.005em}
+.pick__tabs{position:relative;display:flex;gap:2px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 28%,transparent);backdrop-filter:blur(8px)}
+.pick__ind{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:999px;background:var(--ink);box-shadow:0 8px 18px -8px rgba(0,0,0,.55);transition:transform .55s var(--boing),width .55s var(--boing),background .7s;pointer-events:none;z-index:0}
+.pick__tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px 0 14px;border-radius:999px;font-weight:800;font-size:16px;letter-spacing:.01em;white-space:nowrap;color:var(--ink);transition:color .45s}
+.pick__tab .dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--ink);flex:none;transition:transform .45s var(--boing)}
+.pick__tab:hover .dot{transform:scale(1.25)}
+.pick__tab[aria-selected="true"]{color:var(--bg)}
+.pick__tab[aria-selected="true"] .dot{box-shadow:0 0 0 2px var(--bg)}
+.pick__tab:not([aria-selected="true"]):hover{color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.pick__info{grid-area:info;max-width:360px;position:relative;z-index:3}
+.pick__info>*{transition:opacity .35s,transform .55s var(--ease)}
+.pick__info.is-swap>*{opacity:0;transform:translateY(12px)}
+.pick__count{font-weight:800;font-size:14px;letter-spacing:.1em;opacity:.85}
+.pick__name{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(38px,3.6vw,56px);line-height:.98;margin-top:12px}
+.pick__tag{margin-top:12px;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;opacity:.9}
+.pick__desc{text-wrap:balance;margin-top:16px;font-size:18px;max-width:26em}
+.pick__info .btn{margin-top:28px}.pick__tag[hidden]{display:none}
+.pick__stage{grid-area:stage;position:relative;height:600px;display:grid;place-items:center}
+.pick__disc{position:absolute;left:50%;top:50%;width:480px;height:480px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--ink) 18%,transparent),transparent 66%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 24%,transparent)}
+.pick__ring{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 30%,transparent);animation:ring 3.6s ease-out infinite}
+.pick__ring:nth-of-type(2){animation-delay:1.2s}.pick__ring:nth-of-type(3){animation-delay:2.4s}
+@keyframes ring{0%{width:360px;height:360px;opacity:.9}100%{width:760px;height:760px;opacity:0}}
+.pick__floor{position:absolute;left:50%;bottom:4%;width:260px;height:30px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.4),transparent)}
+.can{position:relative;z-index:2;display:grid;place-items:center}
+.can img{height:470px;width:auto;filter:drop-shadow(0 34px 28px rgba(0,0,0,.35));transition:transform .75s var(--boing),opacity .3s;will-change:transform;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.can.is-out img{transform:translateY(-115%) rotate(-14deg);opacity:0;transition:transform .4s cubic-bezier(.5,0,.9,.4),opacity .3s .08s}
+.can.is-pre img{transform:translateY(-70%) rotate(10deg);opacity:0;transition:none}
+.pick__arrow{position:absolute;top:50%;z-index:4;width:56px;height:56px;margin-top:-28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);transition:transform .35s var(--boing);box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.pick__arrow:hover{transform:scale(1.1)}.pick__arrow--prev{left:-8px}.pick__arrow--next{right:-8px}
+.pick__arrow svg{width:24px;height:24px}.pick__arrow--prev svg{transform:rotate(180deg)}
+.pick__rail{grid-area:rail;justify-self:end;display:grid;grid-template-columns:repeat(2,58px);gap:14px;padding:6px;position:relative;z-index:3}
+.lid{width:58px;height:58px;border-radius:50%;overflow:hidden;position:relative;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 14px -6px rgba(0,0,0,.5);transition:transform .45s var(--boing),box-shadow .3s}
+.lid img{position:absolute;left:50%;top:8%;height:140%;width:auto;transform:translateX(-50%);transition:transform .45s var(--boing)}
+.lid:hover{transform:translateY(-4px)}.lid:hover img{transform:translateX(-50%) translateY(-5%)}
+.lid.is-on{box-shadow:0 0 0 4px var(--ink),0 12px 20px -6px rgba(0,0,0,.5);transform:scale(1.1)}
+.bub{position:absolute;bottom:-40px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.75),rgba(255,255,255,.12) 60%,transparent 70%);border:1px solid rgba(255,255,255,.4);animation:rise var(--d) linear var(--dl) infinite;z-index:1;pointer-events:none}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),-980px);opacity:0}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px;z-index:3;display:block}
+/* ribbon */
+.ribbon{background:#0b0b0b;color:#fff;overflow:hidden;white-space:nowrap;padding:18px 0}
+.ribbon__t{display:inline-flex;gap:48px;animation:mq 28s linear infinite;font-family:var(--disp);font-size:44px;text-transform:uppercase;letter-spacing:.02em}
+.ribbon__t span:nth-child(even){color:#ea0000}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{max-width:1296px;margin:0 auto;padding:110px 24px 0}
+.sec h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(44px,5.4vw,84px);line-height:.92;letter-spacing:.005em}
+.lead{color:#4f4f4f;font-size:19px;max-width:44ch;margin-top:16px}
+.promos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;perspective:1200px}
+.pcard{--rx:0deg;--ry:0deg;border-radius:32px;overflow:hidden;background:#f4f4f4;display:flex;flex-direction:column;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out,box-shadow .3s;box-shadow:0 24px 40px -28px rgba(0,0,0,.5)}
+.pcard:hover{box-shadow:0 40px 60px -30px rgba(0,0,0,.55)}
+.pcard .im{aspect-ratio:4/3;overflow:hidden}.pcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.pcard:hover .im img{transform:scale(1.06)}
+.pcard .tx{padding:28px 32px 32px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pcard h3{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:40px;line-height:1}
+.pcard p{color:#353535;font-size:18px}
+.pcard.ended .im img{filter:grayscale(.9) brightness(.9)}
+.chip{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#d5d5d5;color:#1a1a1a;padding:4px 12px;border-radius:999px}
+.brands{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:44px}
+.bt{aspect-ratio:1;border-radius:50%;background:#f4f4f4;display:grid;place-items:center;padding:18%;text-decoration:none;position:relative;transition:transform .6s var(--boing),background .3s,box-shadow .3s}
+.bt img{width:100%;height:100%;object-fit:contain}
+.bt:hover{transform:translateY(-8px) rotate(-6deg);background:#fff;box-shadow:0 20px 30px -16px rgba(0,0,0,.4),0 0 0 4px #ea0000}
+.bt span{position:absolute;bottom:-28px;left:0;right:0;text-align:center;font-weight:700;font-size:14px}
+.impact{margin-top:44px;border-top:2px solid #0b0b0b}
+.row{display:grid;grid-template-columns:90px 1fr auto;align-items:center;min-height:104px;border-bottom:2px solid #0b0b0b;text-decoration:none;position:relative;overflow:hidden;transition:color .3s}
+.row::before{content:"";position:absolute;inset:0;background:#ea0000;transform:translateY(101%);transition:transform .5s var(--ease);z-index:0}
+.row:hover::before{transform:none}.row:hover{color:#fff}
+.row>*{position:relative;z-index:1}
+.row b{font-family:var(--disp);font-weight:400;font-size:28px}
+.row span.t{font-family:var(--disp);text-transform:uppercase;font-size:clamp(34px,4.4vw,64px);line-height:1}
+.row svg{width:36px;height:36px;margin-right:16px;transition:transform .4s var(--boing)}.row:hover svg{transform:translateX(8px)}
+.studio{margin:110px 0 0;background:#000;color:#fff;overflow:hidden;position:relative}
+.studio__in{max-width:1296px;margin:0 auto;padding:80px 24px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.studio img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;transition:transform .8s var(--ease)}.studio:hover img{transform:rotate(-2deg) scale(1.02)}
+.studio h2{color:#fff;font-size:clamp(52px,6vw,96px)}.studio p{color:#d5d5d5;font-size:22px;margin:16px 0 28px}
+.studio .out{position:absolute;left:0;top:14px;white-space:nowrap;font-family:var(--disp);font-size:150px;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #3a3a3a;animation:mq 40s linear infinite;pointer-events:none}
+/* reveal */
+.js [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--ri,0)*90ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-reveal]{opacity:1;transform:none}}
+@media (max-width:900px){
+ .pick{height:auto;padding-bottom:70px}.pick__inner{grid-template-columns:1fr;grid-template-areas:"head" "stage" "info" "rail";padding:96px 20px 0}.pick__head{flex-direction:column;align-items:flex-start;gap:20px}.pick__tabs{max-width:100%;overflow-x:auto}.pick__tab{padding:0 14px 0 10px;font-size:14px;height:42px}.pick__stage{height:460px}.can img{height:400px}.pick__rail{grid-template-columns:repeat(7,1fr);justify-self:stretch;width:100%}.lid{width:100%;height:auto;aspect-ratio:1}
+ .promos,.studio__in{grid-template-columns:1fr}.brands{grid-template-columns:repeat(3,1fr)}.nav ul li:not(:last-child){display:none}.nav{padding:14px 20px}.row{grid-template-columns:50px 1fr auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="nav">
+ <a href="https://www.coca-cola.com/ar/es" aria-label="Coca-Cola Argentina, inicio"><span class="wm" role="img" aria-label="Coca-Cola" style="--m:url({{IMG:logo-cocacola.svg}})"></span></a>
+ <nav aria-label="Principal"><ul>
+  <li><a class="l" href="https://www.coca-cola.com/ar/es/brands">Marcas</a></li>
+  <li><a class="l" href="https://www.coca-cola.com/ar/es/offerings/navidad">Descubrí</a></li>
+  <li><a class="l" href="https://www.coca-cola.com/ar/es/sustainability">Impacto</a></li>
+  <li><a class="btn btn--ink" style="min-height:44px;padding:0 22px" href="https://tienda.coca-cola.com.ar/">Comprar</a></li>
+ </ul></nav>
+</header>
+
+<main id="main">
+<section class="pick" id="selector" aria-label="Elegí tu bebida">
+ <p class="pick__big" aria-hidden="true"><span id="big">Coca‑Cola</span></p>
+ <div class="pick__inner">
+  <div class="pick__head">
+   <h1 class="pick__title">Elegí<br>tu bebida</h1>
+   <div class="pick__tabs" role="tablist" aria-label="Marcas" id="tabs"></div>
+  </div>
+  <div class="pick__info" id="info" aria-live="polite">
+   <p class="pick__count" id="count">01 / 14</p>
+   <h2 class="pick__name" id="name">Coca‑Cola Sabor Original</h2>
+   <p class="pick__tag" id="tag"></p>
+   <p class="pick__desc" id="desc"></p>
+   <a class="btn btn--ink" id="cta" href="https://tienda.coca-cola.com.ar/">Comprar ahora <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+  <div class="pick__stage">
+   <span class="pick__disc" aria-hidden="true"></span><span class="pick__ring" aria-hidden="true"></span><span class="pick__ring" aria-hidden="true"></span><span class="pick__ring" aria-hidden="true"></span><span class="pick__floor" aria-hidden="true"></span>
+   <button class="pick__arrow pick__arrow--prev" type="button" aria-label="Producto anterior" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <div class="can" id="can"><img id="canimg" src="" alt=""></div>
+   <button class="pick__arrow pick__arrow--next" type="button" aria-label="Producto siguiente" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="pick__rail" id="rail" aria-label="Todos los productos"></div>
+ </div>
+ <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V28C300 90 1140 90 1440 28V90Z" fill="#0b0b0b"/></svg>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="ribbon__t" id="rib"></div></div>
+
+<section class="sec" aria-labelledby="h-promos">
+ <h2 id="h-promos" data-reveal>Promociones</h2>
+ <p class="lead" data-reveal>Primero lo que podés aprovechar hoy. Lo que ya terminó queda a la vista, pero atenuado.</p>
+ <div class="promos">
+  <article class="pcard" data-reveal>
+   <div class="im"><img src="{{IMG:promo-vasos.jpg}}" alt="Dos vasos Coca-Cola coleccionables sobre fondo rojo con moño"></div>
+   <div class="tx"><h3>Promo Vasos</h3><p>Coleccionalos y disfrutá las fiestas.</p><a class="btn btn--red" href="https://www.coca-cola.com/ar/es/offerings/navidad/promo-vasos">Conseguí los tuyos</a></div>
+  </article>
+  <article class="pcard ended" data-reveal>
+   <div class="im"><img src="{{IMG:promo-regalo.png}}" alt="Promoción El Regalo Más Esperado (finalizada)"></div>
+   <div class="tx"><span class="chip">Finalizada</span><h3>El Regalo Más Esperado</h3><p>¡La promoción llegó a su fin! Pero todavía podés canjear tus premios y conocer a los ganadores del último sorteo.</p><a class="btn btn--line" href="https://elregalomasesperado.coca-cola.com">Conocé a los ganadores</a></div>
+  </article>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="h-marcas">
+ <h2 id="h-marcas" data-reveal>Nuestras marcas</h2>
+ <div class="brands" style="margin-bottom:56px">
+  <a class="bt" data-reveal href="https://www.coca-cola.com/ar/es/brands/coca-cola"><img src="{{IMG:coca-cola-logo-arg.png}}" alt=""><span>Coca‑Cola</span></a>
+  <a class="bt" data-reveal href="https://www.coca-cola.com/ar/es/brands/fanta"><img src="{{IMG:fanta_logo.png}}" alt=""><span>Fanta</span></a>
+  <a class="bt" data-reveal href="https://www.coca-cola.com/ar/es/brands/sprite"><img src="{{IMG:sprite-logo.png}}" alt=""><span>Sprite</span></a>
+  <a class="bt" data-reveal href="https://www.coca-cola.com/ar/es/brands/schweppes"><img src="{{IMG:Logo_Schweppes.png}}" alt=""><span>Schweppes</span></a>
+  <a class="bt" data-reveal href="https://www.coca-cola.com/ar/es/brands/ades"><img src="{{IMG:ades_logo_enhanced.png}}" alt=""><span>Ades</span></a>
+  <a class="bt" data-reveal href="https://www.coca-cola.com/ar/es/brands/powerade"><img src="{{IMG:logo_pwd.png}}" alt=""><span>Powerade</span></a>
+  <a class="bt" data-reveal href="https://www.coca-cola.com/ar/es/brands/smartwater"><img src="{{IMG:smartwater-logo_750x750.png}}" alt=""><span>Smartwater</span></a>
+ </div>
+</section>
+
+<section class="sec" aria-labelledby="h-imp" style="padding-top:60px">
+ <h2 id="h-imp" data-reveal>Impacto</h2>
+ <div class="impact">
+  <a class="row" data-reveal href="https://www.coca-cola.com/ar/es/sustainability"><b>01</b><span class="t">Sustentabilidad</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="row" data-reveal href="https://www.coca-cola.com/ar/es/social"><b>02</b><span class="t">Social</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="row" data-reveal href="https://www.coca-cola.com/ar/es/sustainability/aliados"><b>03</b><span class="t">Aliados por el agua</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ </div>
+</section>
+
+<section class="studio" aria-labelledby="h-st">
+ <div class="out" aria-hidden="true">Coke Studio · Coke Studio · Coke Studio · Coke Studio · Coke Studio</div>
+ <div class="studio__in">
+  <img data-reveal src="{{IMG:coke-studio.jpg}}" alt="Baterista dentro de una esfera con el logo Coke Studio y Lollapalooza Argentina">
+  <div data-reveal><p style="font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:#ff8a8a;margin:0">Experiencia Coca‑Cola Argentina</p><h2 id="h-st">Coke Studio</h2><p>Te traemos lo mejor de la música.<br>Sesiones exclusivas, colaboraciones únicas y más.</p><a class="btn btn--red" href="https://www.coca-cola.com/ar/es/offerings/coke-studio">Explorar</a></div>
+ </div>
+</section>
+</main>
+{{INCLUDE:shared/footer.html}}
+
+<script>
+{{INCLUDE:shared/products.js}}
+{{INCLUDE:shared/base.js}}
+(function(){
+ const root=$("#selector"),can=$("#can"),img=$("#canimg"),info=$("#info"),big=$("#big"),bigP=big.parentElement;
+ const tabs=$("#tabs"),rail=$("#rail");
+ let cur=0,busy=false,last=Date.now();
+ const ind=document.createElement("span");ind.className="pick__ind";ind.setAttribute("aria-hidden","true");tabs.appendChild(ind);
+ BRANDS.forEach((b,i)=>{const t=document.createElement("button");t.type="button";t.className="pick__tab";t.setAttribute("role","tab");t.style.setProperty("--c",PRODUCTS.find(p=>p.b===i).bg);t.innerHTML='<i class="dot" aria-hidden="true"></i><span></span>';t.lastChild.textContent=b.name;t.onclick=()=>{go(PRODUCTS.findIndex(p=>p.b===i));poke()};tabs.appendChild(t)});
+ PRODUCTS.forEach((p,i)=>{const l=document.createElement("button");l.type="button";l.className="lid";l.style.background=p.bg;l.setAttribute("aria-label",p.name);l.innerHTML='<img alt="" src="'+p.img+'">';l.onclick=()=>{go(i);poke()};rail.appendChild(l)});
+ $("#rib").innerHTML=(BRANDS.map(b=>"<span>"+b.name+"</span>").join("")).repeat(2)+(BRANDS.map(b=>"<span>"+b.name+"</span>").join("")).repeat(2);
+ bubbles(root,16,{min:8,max:34});
+ function paint(i){
+  const p=PRODUCTS[i];
+  root.style.setProperty("--bg",p.bg);root.style.setProperty("--ink",p.ink);root.style.setProperty("--glow",p.glow);
+  $$(".pick__tab",tabs).forEach((t,k)=>t.setAttribute("aria-selected",k===p.b));
+  moveInd(p.b);
+  $$(".lid",rail).forEach((l,k)=>l.classList.toggle("is-on",k===i));
+  $("#count").textContent=String(i+1).padStart(2,"0")+" / "+PRODUCTS.length;
+  $("#name").textContent=p.name;const tg=$("#tag");tg.textContent=p.tag;tg.hidden=p.name.toLowerCase().includes(p.tag.toLowerCase());$("#desc").textContent=p.desc;
+  big.textContent=p.big;fitWord(big,bigP,330);
+  img.alt="Botella "+p.name;
+  $(".nav").style.color=p.ink;
+  $("#cta").href=SHOP;
+ }
+ function moveInd(k){const t=$$(".pick__tab",tabs)[k];if(!t)return;ind.style.width=t.offsetWidth+"px";ind.style.transform="translateX("+t.offsetLeft+"px)"}
+ function go(i){
+  i=(i+PRODUCTS.length)%PRODUCTS.length;if(i===cur||busy)return;
+  if(RM){cur=i;img.src=PRODUCTS[i].img;paint(i);return}
+  busy=true;info.classList.add("is-swap");bigP.classList.add("is-swap");can.classList.add("is-out");
+  paint(i);cur=i;
+  setTimeout(()=>{
+   img.src=PRODUCTS[i].img;can.classList.remove("is-out");can.classList.add("is-pre");void can.offsetWidth;can.classList.remove("is-pre");
+   info.classList.remove("is-swap");bigP.classList.remove("is-swap");
+   setTimeout(()=>{busy=false},650);
+  },420);
+ }
+ function poke(){last=Date.now()}
+ $("#prev").onclick=()=>{go(cur-1);poke()};$("#next").onclick=()=>{go(cur+1);poke()};
+ addEventListener("keydown",e=>{if(e.key==="ArrowRight"){go(cur+1);poke()}if(e.key==="ArrowLeft"){go(cur-1);poke()}});
+ let sx=null;root.addEventListener("pointerdown",e=>{sx=e.clientX});addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>60){go(cur+(dx<0?1:-1));poke()}});
+ if(!RM) setInterval(()=>{if(!document.hidden&&Date.now()-last>7000&&!root.matches(":hover")){go(cur+1);last=Date.now()-3000}},4200);
+ img.src=PRODUCTS[0].img;paint(0);
+ addEventListener("resize",()=>{fitWord(big,bigP,330);moveInd(PRODUCTS[cur].b)});
+ reveal();tilt(".pcard");
+})();
+</script>
+</body>
+</html>

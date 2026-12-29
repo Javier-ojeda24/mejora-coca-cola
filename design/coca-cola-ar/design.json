@@ -1,0 +1,27 @@
+{
+  "title": "Coca-Cola Argentina · rediseño del home",
+  "brief": "Rediseño del home de coca-cola.com/ar/es usando el contenido, las imágenes y los logos reales del sitio. Problemas a resolver: promo finalizada con el mismo peso que una vigente, 'Comprar' escondido en un desplegable, 'Impacto' ausente del home, marcas al final sin protagonismo, hero en carrusel automático con mensaje vago y home dominado por contenido estacional.",
+  "artboards": [
+    {
+      "file": "01-editorial-rojo.html",
+      "title": "01 · Editorial rojo",
+      "tradeoff": "Muy claro y jerárquico, fiel a la marca; menos emocional y más 'corporativo' que las otras dos",
+      "width": 1440,
+      "height": 3850
+    },
+    {
+      "file": "02-noche-coke-studio.html",
+      "title": "02 · Noche Coke Studio",
+      "tradeoff": "Impacto visual y tono joven/musical; el fondo oscuro se aleja del look claro habitual de la marca y pide más cuidado con los logos",
+      "width": 1440,
+      "height": 4400
+    },
+    {
+      "file": "03-mesa-servida.html",
+      "title": "03 · Mesa servida",
+      "tradeoff": "Cálido y orientado a comprar; la tipografía serif y el crema agregan calidez pero se alejan del sistema visual actual",
+      "width": 1440,
+      "height": 3270
+    }
+  ]
+}

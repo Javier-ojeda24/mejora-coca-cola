@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coca-Cola Argentina · Boceto 03 Mesa servida</title>
+<style>
+:root{--red:#ea0000;--red-d:#b80000;--cream:#fff6ec;--sand:#f6e6d2;--ink:#1a1a1a;--mute:#4f4f4f;--line:#e8d6c0;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+:focus-visible{outline:3px solid #0a58ff;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:#000;color:#fff;padding:12px 16px;z-index:50}.skip:focus{left:8px}
+.wrap{max-width:1264px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-white{background:#fff;color:var(--red)}.btn-white:hover{background:var(--ink);color:#fff}
+.btn-line{border-color:var(--ink);color:var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+.btn:active{transform:translateY(1px)}
+.tl{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.tl:hover{color:var(--red)}
+.top{font-size:13px;color:var(--mute)}.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:36px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:24px}
+.logo img{height:48px;width:auto}
+nav ul{list-style:none;padding:0;display:flex;align-items:center;gap:6px}
+nav a.l{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-weight:600;text-decoration:none;border-radius:12px}
+nav a.l:hover{background:var(--sand)}
+/* hero */
+.hero{position:relative;border-radius:32px;overflow:hidden;min-height:600px;display:flex;align-items:center;background:var(--red)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero .t{position:relative;z-index:1;color:#fff;padding:56px;width:46%;min-width:420px}
+.hero .eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+.hero h1{font-size:clamp(44px,5.2vw,72px);line-height:1.02;margin:16px 0 20px}
+.hero p{font-size:21px;margin-bottom:32px;max-width:28ch}
+.hero .acts{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.hero .acts .tl{color:#fff}.hero .acts .tl:hover{color:#fff;opacity:.8}
+/* buy */
+.buy{margin-top:-48px;position:relative;z-index:2;padding:0 40px}
+.buy .in{background:#fff;border-radius:24px;box-shadow:0 18px 40px rgba(60,20,0,.12);padding:28px;display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:20px;align-items:stretch}
+.buy h2{font-size:30px;line-height:1.1;align-self:center}
+.bc{border:2px solid var(--line);border-radius:18px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}
+.bc:hover{border-color:var(--red);transform:translateY(-2px)}
+.bc strong{font-size:19px}.bc span{color:var(--mute);font-size:16px}
+.bc .reg{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--sand);padding:2px 10px;border-radius:999px;color:#5a3a00}
+section{padding:96px 0 0}
+h2.sec{font-size:clamp(32px,3.6vw,46px);line-height:1.08;margin-bottom:32px}
+.disc{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}
+.big{position:relative;border-radius:28px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;color:#fff}
+.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.82) 0,rgba(0,0,0,.3) 45%,rgba(0,0,0,0) 70%)}
+.big .tx{position:relative;z-index:1;padding:36px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.big h3{font-size:38px;line-height:1.1}.big p{font-size:20px;max-width:30ch}
+.stack{display:grid;gap:24px}
+.pcard{background:#fff;border-radius:28px;overflow:hidden;display:grid;grid-template-columns:46% 1fr;align-items:center}
+.pcard .im{aspect-ratio:4/3}.pcard .im img{width:100%;height:100%;object-fit:cover}
+.pcard .tx{padding:24px;display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:flex-start}
+.pcard h3{font-size:25px;line-height:1.12}.pcard p{font-size:16px;color:var(--mute)}
+.pcard.ended .im img{filter:grayscale(.9) brightness(.92)}
+.chip{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#e5e5e5;color:#353535;padding:3px 12px;border-radius:999px}
+.impact{background:#fff;border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.impact div{border-left:4px solid var(--red);padding-left:20px}
+.impact h3{font-size:26px;margin-bottom:6px}
+.tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.tile{background:#fff;border-radius:22px;aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(60,20,0,.14)}
+.tile img{width:100%;height:62%;object-fit:contain}.tile span{font-weight:700;font-size:15px}
+.studio{background:#000;color:#fff;border-radius:28px;display:grid;grid-template-columns:260px 1fr auto;gap:32px;align-items:center;padding:24px 40px 24px 24px}
+.studio img{width:260px;height:260px;object-fit:cover;border-radius:20px}
+.studio h3{font-size:40px;margin-bottom:8px}.studio p{color:#d5d5d5}
+footer{margin-top:112px;background:var(--ink);color:#cfcfcf;padding:64px 0 32px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer img{height:26px;width:auto;margin-bottom:20px}
+footer h4{color:#fff;margin-bottom:12px;font-size:15px}
+footer ul{list-style:none;padding:0}footer li a{display:inline-block;padding:6px 0;text-decoration:none}footer li a:hover{color:#fff;text-decoration:underline}
+footer .bottom{border-top:1px solid #4f4f4f;margin-top:40px;padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.tag{font-size:12px;border:1px dashed #8a8a8a;padding:2px 10px;border-radius:999px;color:#d5d5d5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:900px){
+ .hero{min-height:0;flex-direction:column;align-items:stretch}.hero>img{position:relative;height:260px;order:-1}.hero .t{width:auto;min-width:0;padding:32px 24px;background:var(--red)}
+ .buy{padding:0 12px}.buy .in,.disc,.impact,footer .cols,.studio{grid-template-columns:1fr}
+ .tiles{grid-template-columns:repeat(2,1fr)}.pcard{grid-template-columns:1fr}.studio img{width:100%;height:auto;aspect-ratio:1}nav li:not(:last-child){display:none}section{padding-top:64px}.big{min-height:420px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="top"><div class="wrap"><span>Argentina</span><a class="tl" href="https://www.coca-cola.com/ar/es" style="font-weight:600">Iniciar sesión</a></div></div>
+<header><div class="wrap">
+ <a class="logo" href="https://www.coca-cola.com/ar/es" aria-label="Coca-Cola Argentina, inicio"><img src="{{IMG:logo-cocacola.svg}}" alt="Coca-Cola"></a>
+ <nav aria-label="Principal"><ul>
+  <li><a class="l" href="https://www.coca-cola.com/ar/es/brands">Marcas</a></li>
+  <li><a class="l" href="https://www.coca-cola.com/ar/es/offerings/navidad">Descubrí</a></li>
+  <li><a class="l" href="https://www.coca-cola.com/ar/es/sustainability">Impacto</a></li>
+  <li><a class="btn btn-line" href="https://www.coca-cola.com/ar/es" style="min-height:44px">Registrate</a></li>
+  <li><a class="btn btn-red" href="https://tienda.coca-cola.com.ar/" style="min-height:44px">Comprar</a></li>
+ </ul></nav>
+</div></header>
+
+<main id="main">
+ <div class="wrap">
+  <div class="hero">
+   <img src="{{IMG:hero-navidad.jpg}}" alt="Una familia brinda con vasos de Coca-Cola en una mesa navideña">
+   <div class="t">
+    <span class="eyebrow">Navidad</span>
+    <h1>¡La espera terminó!</h1>
+    <p>En estas fiestas, conectá con la magia y creá recuerdos inolvidables.</p>
+    <div class="acts"><a class="btn btn-white" href="https://www.coca-cola.com/ar/es/offerings/navidad">Sumate</a><a class="tl" href="https://www.coca-cola.com/ar/es/offerings/coca-cola-y-tus-comidas">Coca‑Cola y tus comidas</a></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="wrap buy"><div class="in">
+  <h2>Comprar</h2>
+  <a class="bc" href="https://tienda.coca-cola.com.ar/"><strong>Tienda online</strong><span>Pedí online</span></a>
+  <a class="bc" href="https://tienda.coca-cola.com.ar/benedictino?_q=benedictino&amp;map=ft"><span class="reg">Solo Córdoba</span><strong>Coca‑Cola en tu casa</strong><span>Disponible en Córdoba</span></a>
+  <a class="bc" href="https://www.coca-cola.com/ar/es/offerings/links-a-tiendas"><strong>Tiendas</strong><span>Encontrá una tienda</span></a>
+ </div></div>
+
+ <section aria-labelledby="descubri"><div class="wrap">
+  <h2 class="sec" id="descubri">Descubrí</h2>
+  <div class="disc">
+   <article class="big">
+    <img src="{{IMG:hero-comidas.jpg}}" alt="Una familia ríe mientras cocina y come con una botella de Coca-Cola en la mesa">
+    <div class="tx"><h3>Coca‑Cola y tus comidas</h3><p>Lo ‘urgente’ puede esperar, disfrutar juntos no</p><a class="btn btn-white" href="https://www.coca-cola.com/ar/es/offerings/coca-cola-y-tus-comidas">Descubrir</a></div>
+   </article>
+   <div class="stack">
+    <article class="pcard">
+     <div class="im"><img src="{{IMG:promo-vasos.jpg}}" alt="Dos vasos Coca-Cola coleccionables sobre fondo rojo"></div>
+     <div class="tx"><h3>Promo Vasos</h3><p>Coleccionalos y disfrutá las fiestas.</p><a class="btn btn-red" href="https://www.coca-cola.com/ar/es/offerings/navidad/promo-vasos">Conseguí los tuyos</a></div>
+    </article>
+    <article class="pcard ended">
+     <div class="im"><img src="{{IMG:promo-regalo.png}}" alt="Promoción El Regalo Más Esperado (finalizada)"></div>
+     <div class="tx"><span class="chip">Finalizada</span><h3>El Regalo Más Esperado</h3><p>¡La promoción llegó a su fin! Pero todavía podés canjear tus premios y conocer a los ganadores del último sorteo.</p><a class="tl" href="https://elregalomasesperado.coca-cola.com">Conocé a los ganadores</a></div>
+    </article>
+   </div>
+  </div>
+ </div></section>
+
+ <section aria-labelledby="impacto"><div class="wrap">
+  <h2 class="sec" id="impacto">Impacto</h2>
+  <div class="impact">
+   <div><h3>Sustentabilidad</h3><a class="tl" href="https://www.coca-cola.com/ar/es/sustainability">Conocé más</a></div>
+   <div><h3>Social</h3><a class="tl" href="https://www.coca-cola.com/ar/es/social">Conocé más</a></div>
+   <div><h3>Aliados por el agua</h3><a class="tl" href="https://www.coca-cola.com/ar/es/sustainability/aliados">Conocé más</a></div>
+  </div>
+ </div></section>
+
+ <section aria-labelledby="marcas"><div class="wrap">
+  <h2 class="sec" id="marcas">Nuestras Marcas</h2>
+  <div class="tiles">
+   <a class="tile" href="https://www.coca-cola.com/ar/es/brands/coca-cola"><img src="{{IMG:coca-cola-logo-arg.png}}" alt=""><span>Coca‑Cola</span></a>
+   <a class="tile" href="https://www.coca-cola.com/ar/es/brands/fanta"><img src="{{IMG:fanta_logo.png}}" alt=""><span>Fanta</span></a>
+   <a class="tile" href="https://www.coca-cola.com/ar/es/brands/sprite"><img src="{{IMG:sprite-logo.png}}" alt=""><span>Sprite</span></a>
+   <a class="tile" href="https://www.coca-cola.com/ar/es/brands/schweppes"><img src="{{IMG:Logo_Schweppes.png}}" alt=""><span>Schweppes</span></a>
+   <a class="tile" href="https://www.coca-cola.com/ar/es/brands/ades"><img src="{{IMG:ades_logo_enhanced.png}}" alt=""><span>Ades</span></a>
+   <a class="tile" href="https://www.coca-cola.com/ar/es/brands/powerade"><img src="{{IMG:logo_pwd.png}}" alt=""><span>Powerade</span></a>
+   <a class="tile" href="https://www.coca-cola.com/ar/es/brands/smartwater"><img src="{{IMG:smartwater-logo_750x750.png}}" alt=""><span>Smartwater</span></a>
+  </div>
+  <p style="margin-top:20px"><a class="btn btn-line" href="https://www.coca-cola.com/ar/es/brands">Ver todas las marcas</a></p>
+ </div></section>
+
+ <section aria-labelledby="studio"><div class="wrap">
+  <div class="studio">
+   <img src="{{IMG:coke-studio.jpg}}" alt="Baterista dentro de una esfera con el logo Coke Studio y Lollapalooza Argentina">
+   <div><h3 id="studio">Coke Studio</h3><p>Te traemos lo mejor de la música.<br>Sesiones exclusivas, colaboraciones únicas y más.</p></div>
+   <a class="btn btn-red" href="https://www.coca-cola.com/ar/es/offerings/coke-studio">Explorar</a>
+  </div>
+ </div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="cols">
+  <div><img src="{{IMG:logo-white.svg}}" alt="The Coca-Cola Company"><ul><li><a href="https://facebook.com/CocaColaCoAr/">Facebook</a></li><li><a href="https://www.instagram.com/cocacolacoar/">Instagram</a></li><li><a href="https://www.youtube.com/user/CocaColaCo">Youtube</a></li><li><a href="https://www.linkedin.com/company/the-coca-cola-company">LinkedIn</a></li></ul></div>
+  <div><h4>Sobre Nosotros</h4><ul><li><a href="https://www.coca-colacompany.com/company">Nuestra Compañía</a></li><li><a href="https://www.coca-cola.com/ar/es/media-center">Sala de Prensa</a></li><li><a href="https://www.coca-colacompany.com/about-us/history">Nuestra historia</a></li><li><a href="https://www.coca-colacompany.com/careers">Trabaja con nosotros</a></li></ul></div>
+  <div><h4>¿Necesitas Ayuda?</h4><ul><li><a href="https://www.coca-cola.com/ar/es/sitemap">Mapa del sitio</a></li><li><a href="https://www.coca-cola.com/ar/es/about-us/contact-us">Contáctanos</a></li></ul></div>
+  <div><h4>Legal</h4><ul><li><a href="https://www.coca-cola.com/ar/es/legal/terms-of-service">Términos de Uso</a></li><li><a href="#">Configuración de cookies</a></li><li><a href="https://datatrust.coca-cola.com/xg/es#global-privacy-notices">Aviso de privacidad del consumidor</a></li><li><a href="https://datatrust.coca-cola.com/xg/es#global-privacy-notices">Aviso de cookies</a></li></ul></div>
+ </div>
+ <div class="bottom"><span>© 2026 The Coca‑Cola Company. Todos los derechos reservados.</span><span class="tag">Boceto de rediseño · no oficial</span></div>
+</div></footer>
+</body>
+</html>

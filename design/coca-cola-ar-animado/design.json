@@ -1,0 +1,9 @@
+{
+  "title": "Coca-Cola Argentina · rediseño animado con selector de productos",
+  "brief": "Rediseño del home de coca-cola.com/ar/es con diseño moderno y animaciones. Inspirado en el selector de pringles-web.vercel.app: al elegir un producto cambia todo el diseño (fondo, palabra gigante, envase, textos y colores). Usa productos, textos, logos e imágenes reales del sitio (14 productos de Coca-Cola, Fanta, Sprite, Powerade, smartwater y AdeS; Schweppes queda solo como logo porque su página exige verificación de edad). Resuelve: promo finalizada con el mismo peso que una vigente, 'Comprar' escondido, 'Impacto' ausente del home, marcas al final sin protagonismo y hero en carrusel con mensaje vago.",
+  "artboards": [
+    { "file": "01-selector.html", "title": "01 · Selector a pantalla completa", "tradeoff": "Es el más fiel al efecto de referencia: el fondo, la palabra gigante y el envase cambian juntos, con la botella saliendo y entrando. Muy impactante; el carril de miniaturas pide más espacio en pantallas chicas.", "width": 1440, "height": 4222 },
+    { "file": "02-panel.html", "title": "02 · Transición de panel con parallax", "tradeoff": "Un panel de color barre al anterior mientras palabra, botella y burbujas entran a distinta velocidad. Muy cinematográfico y mínimo en controles; muestra un producto a la vez y es el que más cuida el movimiento.", "width": 1440, "height": 2660 },
+    { "file": "03-coverflow.html", "title": "03 · Coverflow 3D con ola de color", "tradeoff": "Se ven todos los productos a la vez en una fila 3D y el color se expande como una ola desde la botella elegida. Ayuda a comparar y a comprar rápido; el cambio de color es menos brusco que en los otros dos.", "width": 1440, "height": 3316 }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "hkvbwp4p",
+      "file": "01-selector.html",
+      "selector": "#tabs",
+      "excerpt": "Coca‑Cola Fanta Sprite Powerade smartwater AdeS",
+      "comment": "Esta seccion no me gusta, mejorar con el diseño se ve feo",
+      "createdAt": "2026-12-29T02:48:40.818Z",
+      "status": "resolved",
+      "sentAt": "2026-12-29T02:48:40.838Z",
+      "resolvedAt": "2026-12-29T02:49:22.023Z",
+      "resolution": "Pestañas de marca rediseñadas: una sola fila, indicador deslizante animado, punto de color por marca y más ancho (ya no se parten en dos filas)."
+    }
+  ]
+}
