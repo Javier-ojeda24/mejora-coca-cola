@@ -21,26 +21,6 @@ const NewTab = () => <span className="cs-sr"> (se abre en una pestaña nueva)</s
 
 const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
 
-/** Mouse-driven tilt + glare for cards (skipped for touch and reduced motion). */
-function useTilt() {
-  const move = useCallback((e) => {
-    if (reduced() || e.pointerType === "touch") return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--rx", `${((0.5 - y) * 8).toFixed(2)}deg`);
-    el.style.setProperty("--ry", `${((x - 0.5) * 8).toFixed(2)}deg`);
-    el.style.setProperty("--gx", `${(x * 100).toFixed(0)}%`);
-    el.style.setProperty("--gy", `${(y * 100).toFixed(0)}%`);
-  }, []);
-  const leave = useCallback((e) => {
-    e.currentTarget.style.setProperty("--rx", "0deg");
-    e.currentTarget.style.setProperty("--ry", "0deg");
-  }, []);
-  return { onPointerMove: move, onPointerLeave: leave };
-}
-
 /* ---------- Hero ---------- */
 const EQ = Array.from({ length: 28 }, (_, i) => ({
   d: (0.7 + ((i * 37) % 11) / 10).toFixed(2),
@@ -165,13 +145,11 @@ function Campaign() {
 
 /* ---------- Promos carousel ---------- */
 function PromoCard({ p }) {
-  const tilt = useTilt();
   return (
-    <li className="cspromo" {...tilt}>
+    <li className="cspromo">
       <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${p.title}. ${p.cta} (se abre en una pestaña nueva)`}>
         <span className="cspromo__img">
           <img src={asset(p.img)} alt={p.alt} loading="lazy" />
-          <span className="cspromo__glare" aria-hidden="true" />
         </span>
         <span className="cspromo__tx">
           <b>{p.title}</b>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Header from "../components/Header.jsx";
 import { Crumbs } from "../components/PageHero.jsx";
 import { asset } from "../data/products.js";
@@ -153,24 +153,12 @@ function Play() {
 function VideoPlayer({ video, poster, posterAlt, light, low, small }) {
   const [on, setOn] = useState(false);
   const frame = useRef(null);
-  const tilt = useCallback((e) => {
-    if (reduced() || !frame.current || e.pointerType === "touch") return;
-    const r = frame.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    frame.current.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
-    frame.current.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
-  }, []);
-  const flat = useCallback(() => {
-    frame.current?.style.setProperty("--rx", "0deg");
-    frame.current?.style.setProperty("--ry", "0deg");
-  }, []);
   useEffect(() => {
     if (on) frame.current?.querySelector("iframe")?.focus();
   }, [on]);
   return (
     <div className={`jtvid${low ? " jtvid--low" : ""}${small ? " jtvid--small" : ""}`} data-reveal>
-      <div className="jtvid__frame" ref={frame} onPointerMove={tilt} onPointerLeave={flat}>
+      <div className="jtvid__frame" ref={frame}>
         {on ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
@@ -374,20 +362,9 @@ function Trophy({ kind }) {
 }
 
 function AwardCard({ a }) {
-  const ref = useRef(null);
-  const move = (e) => {
-    if (reduced() || e.pointerType === "touch" || !ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    ref.current.style.setProperty("--rx", `${(-((e.clientY - r.top) / r.height - 0.5) * 8).toFixed(2)}deg`);
-    ref.current.style.setProperty("--ry", `${(((e.clientX - r.left) / r.width - 0.5) * 8).toFixed(2)}deg`);
-  };
-  const leave = () => {
-    ref.current?.style.setProperty("--rx", "0deg");
-    ref.current?.style.setProperty("--ry", "0deg");
-  };
   return (
     <li className="jtaw" data-reveal>
-      <article className="jtaw__in" ref={ref} onPointerMove={move} onPointerLeave={leave}>
+      <article className="jtaw__in">
         <div className="jtaw__art">
           <Trophy kind={a.kind} />
         </div>
