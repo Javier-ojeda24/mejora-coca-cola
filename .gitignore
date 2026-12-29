@@ -15,3 +15,11 @@ research/proc.html
 .DS_Store
 Thumbs.db
 *.log
+
+# Third-party photos and QA screenshots saved while researching each section (regenerate with the scripts in research/)
+research/**/*.png
+research/**/*.jpg
+research/**/*.jpeg
+research/**/*.webp
+research/**/qa/
+research/**/shots/
