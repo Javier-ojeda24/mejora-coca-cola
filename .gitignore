@@ -1,0 +1,17 @@
+# dependencies and build output
+node_modules
+dist
+
+# research downloads: raw HTML of the official site and the original photos.
+# Not versioned (they carry third-party page configuration and ~10 MB of brand imagery);
+# the extracted data (research/pages) and every script to regenerate them are versioned.
+research/raw
+research/assets
+research/*.tmp*
+research/*.dom
+research/proc.html
+
+# editor / OS
+.DS_Store
+Thumbs.db
+*.log
