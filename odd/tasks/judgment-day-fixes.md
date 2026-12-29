@@ -1,0 +1,35 @@
+# Judgment Day: aplicar las mejoras
+Proyecto `coca-cola-ar-web` (React 18 + Vite 8, HashRouter). Target congelado: sha256 `f531465892cbd0057a893e4e2451bc8359c24a79691e474bb05fc5b0fdfaef45` sobre los archivos de `research/judgment/target-files.txt`. Dos jueces ciegos (jd-judge-a, jd-judge-b) revisaron el mismo target; este documento es el ledger congelado y las tareas de corrección.
+
+## Specs
+- S1: "ademas despues de eso lanzar los 2 jueces y ver que mejoras y aplicar"
+- S2: Reglas de Judgment Day: se corrige lo GRAVE confirmado por ambos jueces con el fix actor (ronda 1 de 2 máx.); los WARNING/SUGGESTION son `info` del juicio. El usuario pidió además "aplicar las mejoras", así que los WARNING confirmados (por uno o ambos) que son defectos reales se aplican como mejoras ordinarias, en lotes disjuntos, fuera del juicio.
+- S3: Identidad de marca intacta (paleta, tipografías, etiqueta "Boceto de rediseño · no oficial"); sin texto "Fuente"; los cambios anteriores de design-hub se respetan (sin scale() en hover, sin brillos de color, sin exclamaciones en CTAs).
+
+## Ledger (hallazgos de los jueces; A = jd-judge-a, B = jd-judge-b)
+| ID | Severidad | Confirmado | Ubicación | Defecto |
+|---|---|---|---|---|
+| J1 | CRITICAL | A+B | src/hooks/useReveal.js (síntoma en src/pages/BrandRoute.jsx:180-186 y src/pages/Comidas.jsx:359-369) | `useReveal` solo observa los `[data-reveal]` presentes al cambiar de ruta; los nodos montados después (al pasar la puerta de edad de Schweppes; al "Cambiar mi elección" en la encuesta de Comidas) se quedan con opacity:0 para siempre. |
+| W1 | WARNING | A+B | src/navidad.css:45,168 | `.xmsec{overflow:hidden}` anula el `position:sticky` de la vista previa de la tarjeta. |
+| W2 | WARNING | A+B | src/components/Selector.jsx:160-168, :144-158 | Autoplay cada ~4,2 s sin pausa por foco y con `aria-live="polite"` (WCAG 2.2.2); swipe sin `pointercancel` ni `touch-action`, `startX` queda colgado. |
+| W2b | WARNING | B | src/components/Selector.jsx:67-90, :139-143 | Clicks ignorados ~1 s durante cada transición (lock `busy`); flechas ←/→ globales cambian el producto aunque el foco esté en otra parte. |
+| W3 | WARNING | A+B | src/styles.css:114-115 vs :370; Sections.jsx:47-106; Comidas.jsx:259; CokeStudio.jsx:273; HomeHero.jsx:284-301 | El tilt por puntero nunca se ve (`.js [data-reveal].in{transform:none}` gana en especificidad) pero los handlers siguen trabajando en cada pointermove. |
+| W4 | WARNING | A+B | HomeHero.jsx:154; Navidad.jsx:66-67,527; Aliados.jsx:87 | `scrollIntoView({behavior:"smooth"})` sin respetar reduced-motion. |
+| W5 | WARNING | B | src/home.css:3 (+ :87, :94) | `.hmhero{isolation:isolate}` encierra el `<Header />`: el menú móvil a pantalla completa (z 60) queda por debajo de las secciones posteriores con z-index positivo y los toques caen en ellas. |
+| W6 | WARNING | A | src/components/Header.jsx:134-142, :216 | Menú móvil sin gestión de foco (no entra al abrir, no vuelve al burger, sin bloqueo de scroll); mismo retorno de foco faltante tras Escape en los desplegables. |
+| W7 | WARNING | A | src/components/CokeStudioBeat.jsx:113-153 | `start()` espera `ctx.resume()` y luego arranca aunque se haya pulsado Stop o desmontado: el intervalo queda vivo. |
+| W8 | WARNING | A | src/data/cokestudio.js:12 y :115-123; src/pages/CokeStudio.jsx:409 | Chip "La lista de 2026" contradice el contenido (2025); slug hardcodeado en el componente. |
+| W9 | SUGGESTION | B | src/pages/Aliados.jsx:76-85 | `timers.current` crece sin límite (ripples). |
+| W10 | SUGGESTION | A | CokeStudio.jsx:193-202; CokeStudioBeat.jsx:189-268; BrandsIndex.jsx:33-40,81; juntos.css:81 | `setEdge` en cada scroll sin bail-out; 32 celdas en el orden de Tab (sin roving tabindex); `role=tabpanel` sobre un `<ul>` y sin Home/End; regla global `[data-soft].bub{display:none}` en juntos.css. |
+| W11 | SUGGESTION | A+B | social.js:4 (SOCIAL_URL), BrandParts.jsx:224 (officialUrl), catalog.js:79 (OFFICIAL), BrandRoute.jsx:39,76,90 (hubOnly, sourceNote/.srcnote), CountUp estáticos en JuntosEnTodas.jsx:384 / Social.jsx:256 / Aliados.jsx:188, Aliados.jsx:8 (reduced duplicado) | Código muerto o duplicado. |
+
+## Tasks (superficies de edición disjuntas)
+- T1 [PENDIENTE] (J1): hacer que `useReveal` observe también los `[data-reveal]` que se montan después del cambio de ruta (por ejemplo con un `MutationObserver` sobre `#main` que añada los nodos nuevos al `IntersectionObserver` y les ponga el índice `--ri`; desconectar todo en el cleanup; respetar reduced-motion igual que hoy; sin trabajo inútil si no hay nodos nuevos). Verificar que /brands/schweppes tras confirmar la edad y la encuesta de Comidas tras "Cambiar mi elección" muestran su contenido sin recargar. Ruta: jd-fix-agent. Superficie: `src/hooks/useReveal.js`.
+- T2 [PENDIENTE] (W2, W2b, W3 parte compartida, W4 parte Home, W5, W6, W10 parte BrandsIndex, W11 parte compartida): lote COMPARTIDO + HOME + MARCAS. Superficies: src/components/Selector.jsx, src/styles.css, src/home.css, src/components/HomeHero.jsx, src/components/Sections.jsx, src/components/Header.jsx, src/pages/BrandsIndex.jsx, src/pages/BrandRoute.jsx, src/components/BrandParts.jsx, src/data/catalog.js, src/data/social.js (solo borrar SOCIAL_URL).
+- T3 [PENDIENTE] (W1, W3 parte Comidas, W4 parte Navidad/Aliados, W9, W10 juntos.css, W11 parte páginas): lote NAVIDAD + COMIDAS + JUNTOS + ALIADOS. Superficies: src/pages/Navidad.jsx, src/navidad.css, src/pages/Comidas.jsx, src/comidas.css, src/pages/JuntosEnTodas.jsx, src/juntos.css, src/pages/Aliados.jsx, src/aliados.css.
+- T4 [PENDIENTE] (W3 parte CokeStudio, W7, W8, W10 parte CokeStudio): lote COKE STUDIO + SOCIAL + SUSTENTABILIDAD. Superficies: src/pages/CokeStudio.jsx, src/components/CokeStudioBeat.jsx, src/components/CokeStudioVideo.jsx, src/data/cokestudio.js, src/cokestudio.css, src/pages/Social.jsx, src/pages/Sustentabilidad.jsx.
+Notas de diseño para los lotes: W3 se resuelve eliminando los handlers de tilt que no producen ningún efecto visible (decisión de design-hub: sin rotaciones en hover), no reactivándolos; W2: pausar el autoplay con foco dentro del selector, al salir del viewport y al pasar el mouse, quitar `aria-live` del bloque que rota solo (anunciar el cambio únicamente tras una acción del usuario, p. ej. con una región `sr-only` aparte), registrar `pointercancel`, `touch-action: pan-y` en el contenedor, encolar el último clic durante la transición en vez de descartarlo, y que ←/→ globales solo actúen si el foco está dentro del selector o en `body`; W5: sacar el `<Header />` del contexto aislado o subir el z-index del hero por encima de las secciones siguientes sin alterar el aspecto; W6: foco al primer enlace al abrir, devolver el foco al burger al cerrar/Escape, bloquear el scroll del body mientras esté abierto.
+
+## Log
+- L1: "ademas despues de eso lanzar los 2 jueces y ver que mejoras y aplicar"
+- L2: Ronda 1 de Judgment Day: confirmed (ambos jueces) = J1 CRITICAL, W1, W2, W3, W4, W11; suspect (uno solo) = W2b, W5, W6, W7, W8, W9, W10. Contradicciones: ninguna. Se corrige J1 con el fix actor; el resto se aplica como mejoras ordinarias por pedido del usuario.

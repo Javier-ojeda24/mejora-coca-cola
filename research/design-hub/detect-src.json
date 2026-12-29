@@ -1,0 +1,1428 @@
+{
+  "version": 1,
+  "filesScanned": 43,
+  "unreadable": [],
+  "skipped": [],
+  "findings": [
+    {
+      "rule": "slop-gradient",
+      "family": "looks-generated",
+      "severity": "noticeable",
+      "file": "src\\cokestudio.css",
+      "line": 37,
+      "snippet": ".cshero__eq i{flex:1;height:var(--h);border-radius:10px 10px 0 0;transform-origin:bottom;background:linear-gradient(0deg",
+      "message": "Purple, indigo, or pink gradient: the default AI palette.",
+      "fix": "Use a flat surface from the theme. Keep a gradient only if it comes from the brand (logo, icon) and record that as a Keep line under Brand in .unslop-anything/chart.md."
+    },
+    {
+      "rule": "focus-removed",
+      "family": "accessibility",
+      "severity": "noticeable",
+      "file": "src\\navidad.css",
+      "line": 159,
+      "snippet": ".xmchoice input:focus-visible{outline:none}",
+      "message": "Focus outline removed with nothing in its place.",
+      "fix": "Keep a visible :focus-visible style in the palette: a 2px outline or ring with an offset."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 10,
+      "snippet": ".alhero__kicker{margin-top:22px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:var(-",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 47,
+      "snippet": ".aleyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:#0a4fd6}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 59,
+      "snippet": ".alkeys li{display:inline-flex;align-items:center;gap:14px;padding:10px 26px 10px 10px;border-radius:999px;background:#f",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 60,
+      "snippet": ".alkeys li:hover{transform:translateY(-6px) rotate(-1.5deg);border-color:#0a4fd6;background:#0a4fd6;color:#fff}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "animate-layout",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 69,
+      "snippet": ".altank__water{position:absolute;left:0;right:0;bottom:0;height:calc(var(--fill,0)*100%);min-height:0;background:linear-",
+      "message": "Width, height, position, or spacing animated. The browser lays out the page again on every frame.",
+      "fix": "Animate transform and opacity instead: scaleX for a progress bar, translate for a slide, grid-template-rows from 0fr to 1fr for an accordion."
+    },
+    {
+      "rule": "status-dot",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 72,
+      "snippet": ".altank__water i{position:absolute;bottom:-20px;left:var(--l);width:12px;height:12px;border-radius:50%;border:2px solid ",
+      "message": "Small colored dot. Decorative dots next to labels are a common generated tell.",
+      "fix": "Keep it only if it shows a real status the user acts on, with a text label or shape, never color alone. Otherwise delete it."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 84,
+      "snippet": ".alyouth__l{font-weight:800;font-size:20px;color:var(--ice);text-transform:uppercase;letter-spacing:.06em}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 91,
+      "snippet": ".alflip:hover{transform:translateY(-8px)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 94,
+      "snippet": ".alflip__face{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:32px;border-radius:36px;over",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 101,
+      "snippet": ".alflip__hint{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;letter-spacing:.1em;text-tra",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 105,
+      "snippet": ".alflip__back small{font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--tone)}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 115,
+      "snippet": ".alroute__fill{background:linear-gradient(180deg,#bfe3f5,#2ba8e0);box-shadow:0 0 24px rgba(43,168,224,.9);transform-orig",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "status-dot",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 121,
+      "snippet": ".alnode__dot i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:0;transform:scale(0);transition:opacity ",
+      "message": "Small colored dot. Decorative dots next to labels are a common generated tell.",
+      "fix": "Keep it only if it shows a real status the user acts on, with a text label or shape, never color alone. Otherwise delete it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 122,
+      "snippet": ".alnode.is-lit .alnode__dot{background:#2ba8e0;border-color:#fff;transform:scale(1.2);box-shadow:0 0 0 6px rgba(43,168,2",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 126,
+      "snippet": ".alnode>button:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 147,
+      "snippet": ".alpillars li:hover{transform:translateY(-8px);border-color:#0a4fd6;box-shadow:0 30px 40px -28px rgba(10,79,214,.8)}",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 147,
+      "snippet": ".alpillars li:hover{transform:translateY(-8px);border-color:#0a4fd6;box-shadow:0 30px 40px -28px rgba(10,79,214,.8)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 155,
+      "snippet": ".alallies__t{padding:0 24px 16px;max-width:1296px;margin:0 auto;font-weight:800;letter-spacing:.16em;text-transform:uppe",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 169,
+      "snippet": ".altcard{margin:0;border-radius:40px;overflow:hidden;background:#04264d;color:#fff;display:flex;flex-direction:column;he",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "token-sprawl",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 169,
+      "snippet": ".altcard{margin:0;border-radius:40px;overflow:hidden;background:#04264d;color:#fff;display:flex;flex-direction:column;he",
+      "message": "Many one-off corner radii or font weights in one stylesheet instead of a few steps from a scale (where the count passes the limit).",
+      "fix": "Pick a short scale, such as three radii and four weights, keep it in custom properties, and use only those. Merge values a pixel or fifty weight apart."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 170,
+      "snippet": ".altcard:hover{transform:translateY(-8px) rotate(-.6deg)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "animate-layout",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\aliados.css",
+      "line": 193,
+      "snippet": ".altank__water{top:0;right:auto;height:100%;width:calc(var(--fill,0)*100%);background:linear-gradient(90deg,#2ba8e0,#6cc",
+      "message": "Width, height, position, or spacing animated. The browser lays out the page again on every frame.",
+      "fix": "Animate transform and opacity instead: scaleX for a progress bar, translate for a slide, grid-template-rows from 0fr to 1fr for an accordion."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 12,
+      "snippet": ".cseyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:var(--cs-pink)}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 42,
+      "snippet": ".cshero__kicker{margin-top:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:var(-",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 50,
+      "snippet": ".cschip:hover{background:#fff;color:#111;border-color:#fff;transform:translateY(-3px)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 53,
+      "snippet": ".cshero__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "status-dot",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 80,
+      "snippet": ".csline li::before{content:\"\";position:absolute;left:-7px;top:18px;width:12px;height:12px;border-radius:50%;background:v",
+      "message": "Small colored dot. Decorative dots next to labels are a common generated tell.",
+      "fix": "Keep it only if it shows a real status the user acts on, with a text label or shape, never color alone. Otherwise delete it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 91,
+      "snippet": ".csarrow:hover:not(:disabled){transform:scale(1.1);background:var(--cs-red)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 97,
+      "snippet": ".cspromo:hover a{box-shadow:0 36px 50px -26px rgba(230,0,0,.5)}",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "animate-layout",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 106,
+      "snippet": ".cspromo__tx em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:800;color:#c80000;display:inline-flex;alig",
+      "message": "Width, height, position, or spacing animated. The browser lays out the page again on every frame.",
+      "fix": "Animate transform and opacity instead: scaleX for a progress bar, translate for a slide, grid-template-rows from 0fr to 1fr for an accordion."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 114,
+      "snippet": ".csexp:hover .csexp__a{border-color:var(--cs-pink);box-shadow:0 30px 60px -30px rgba(255,92,138,.5)}",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "animate-layout",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 125,
+      "snippet": ".csexp__tx em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:800;color:var(--cs-pink);display:inline-flex",
+      "message": "Width, height, position, or spacing animated. The browser lays out the page again on every frame.",
+      "fix": "Animate transform and opacity instead: scaleX for a progress bar, translate for a slide, grid-template-rows from 0fr to 1fr for an accordion."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 131,
+      "snippet": ".csmagic__pic{position:relative;display:block;width:100%;aspect-ratio:1280/1024;border-radius:32px;overflow:hidden;backg",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 134,
+      "snippet": ".csmagic__ring{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 120px rgba(230,0,0,.35);pointer-even",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 141,
+      "snippet": ".csbeat{margin-top:44px;border-radius:36px;padding:clamp(20px,3vw,40px);background:linear-gradient(160deg,#1b1b1b,#0f0f0",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 144,
+      "snippet": ".csdisc.is-on{animation-play-state:running;box-shadow:0 20px 50px -10px rgba(230,0,0,.7),0 0 0 6px #222,0 0 0 8px var(--",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 149,
+      "snippet": ".csdisc__label i{font-style:normal;font-weight:800;font-size:clamp(9px,1vw,12px);letter-spacing:.14em;text-transform:upp",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 165,
+      "snippet": ".cscell:hover{transform:translateY(-2px);border-color:var(--tc)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 182,
+      "snippet": ".cstile a:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 34px 44px -26px rgba(0,0,0,.7)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 193,
+      "snippet": ".cslineup__days dt{font-weight:800;color:var(--cs-pink);letter-spacing:.06em;text-transform:uppercase;font-size:14px}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 209,
+      "snippet": ".csmodal__frame{width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 50px 90px -",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\cokestudio.css",
+      "line": 212,
+      "snippet": ".csmodal__x:hover{transform:rotate(90deg) scale(1.08)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "status-dot",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\comidas.css",
+      "line": 41,
+      "snippet": ".cmclock i::after{content:\"\";position:absolute;left:8px;top:4px;width:6px;height:6px;border-radius:50%;background:#e6000",
+      "message": "Small colored dot. Decorative dots next to labels are a common generated tell.",
+      "fix": "Keep it only if it shows a real status the user acts on, with a text label or shape, never color alone. Otherwise delete it."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\comidas.css",
+      "line": 57,
+      "snippet": ".cmeyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:#b80000}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\comidas.css",
+      "line": 89,
+      "snippet": ".cmtimer__read small{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;opacity:.7}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\comidas.css",
+      "line": 102,
+      "snippet": ".cmcard:hover{box-shadow:0 40px 50px -28px rgba(230,0,0,.45)}",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\comidas.css",
+      "line": 123,
+      "snippet": ".cmopts label:hover{transform:translateY(-6px) rotate(-1deg)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\comidas.css",
+      "line": 143,
+      "snippet": ".cmsocial a:hover{transform:translateY(-6px) rotate(-6deg);background:#e60000;color:#fff}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "template-punctuation",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\components\\HomeHero.jsx",
+      "line": 86,
+      "snippet": "const SEAL = \"COMPARTÍ UNA COCA‑COLA · FELICES FIESTAS · JUNTOS EN TODAS · \";",
+      "message": "Meta joined with middle dots, or an arrow glued to the end of a link or button label.",
+      "fix": "Put each piece of meta on its own line, in its own column, or after a label. Let the label say where it goes, without the arrow."
+    },
+    {
+      "rule": "template-punctuation",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\components\\HomeHero.jsx",
+      "line": 169,
+      "snippet": "<p className=\"hmhero__kicker\">Fiestas · Compartir · Coca‑Cola</p>",
+      "message": "Meta joined with middle dots, or an arrow glued to the end of a link or button label.",
+      "fix": "Put each piece of meta on its own line, in its own column, or after a label. Let the label say where it goes, without the arrow."
+    },
+    {
+      "rule": "template-punctuation",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\components\\Sections.jsx",
+      "line": 169,
+      "snippet": "<div className=\"out\" aria-hidden=\"true\">Coke Studio · Coke Studio · Coke Studio · Coke Studio · Coke Studio</div>",
+      "message": "Meta joined with middle dots, or an arrow glued to the end of a link or button label.",
+      "fix": "Put each piece of meta on its own line, in its own column, or after a label. Let the label say where it goes, without the arrow."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\components\\Sections.jsx",
+      "line": 173,
+      "snippet": "<p style={{ fontWeight: 800, letterSpacing: \".12em\", textTransform: \"uppercase\", fontSize: 14, color: \"#ff8a8a\", margin:",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 10,
+      "snippet": ".hmhero__kicker{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:.14em;text",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 11,
+      "snippet": ".hmhero__kicker::before{content:\"\";width:9px;height:9px;border-radius:50%;background:#ffd166;box-shadow:0 0 10px 3px #ff",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "status-dot",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 11,
+      "snippet": ".hmhero__kicker::before{content:\"\";width:9px;height:9px;border-radius:50%;background:#ffd166;box-shadow:0 0 10px 3px #ff",
+      "message": "Small colored dot. Decorative dots next to labels are a common generated tell.",
+      "fix": "Keep it only if it shows a real status the user acts on, with a text label or shape, never color alone. Otherwise delete it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 12,
+      "snippet": ".hmhero__title{font-family:var(--disp);font-weight:800;font-variation-settings:\"wdth\" 78,\"opsz\" 96;text-transform:upperc",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 14,
+      "snippet": ".hmhero__l2{margin-top:.22em;color:#ffd166;text-shadow:0 6px 30px rgba(90,0,0,.5)}",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 17,
+      "snippet": ".hmhero__lead{font-size:clamp(17px,1.5vw,21px);font-weight:600;line-height:1.4;text-wrap:balance;text-shadow:0 2px 14px ",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 20,
+      "snippet": ".hmhero__count{min-height:1.5em;margin-top:14px;font-weight:800;font-size:15px;letter-spacing:.02em;color:#ffd166;text-s",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 26,
+      "snippet": ".hmpop{display:inline-flex;align-items:center;gap:14px;min-height:76px;padding:6px 26px 6px 8px;border-radius:999px;back",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 27,
+      "snippet": ".hmpop:hover{transform:translateY(-3px) scale(1.03);background:#111;color:#fff;animation-play-state:paused}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 37,
+      "snippet": "@keyframes hmbeat{0%,100%{box-shadow:0 14px 30px -12px rgba(90,0,0,.7),0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 14",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 69,
+      "snippet": ".hmburst i:nth-child(3n){width:4px;height:calc(var(--s)*1.5);border-radius:3px;background:#ffd166;box-shadow:0 0 8px 2px",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 83,
+      "snippet": ".hmlights b{position:absolute;left:var(--l);top:40%;width:12px;height:18px;margin-left:-6px;border-radius:50% 50% 55% 55",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 98,
+      "snippet": ".hmeyebrow{font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#ea0000}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 111,
+      "snippet": ".hmcard__tag{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;background:var(--",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "animate-layout",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\home.css",
+      "line": 114,
+      "snippet": ".hmcard__go{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-top:4px;transition:gap ",
+      "message": "Width, height, position, or spacing animated. The browser lays out the page again on every frame.",
+      "fix": "Animate transform and opacity instead: scaleX for a progress bar, translate for a slide, grid-template-rows from 0fr to 1fr for an accordion."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 9,
+      "snippet": ".jteyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:#b80000}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 45,
+      "snippet": ".jthero__kicker{margin-top:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:#ffe3",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 46,
+      "snippet": ".jthero__title{font-size:clamp(64px,10.5vw,170px);line-height:.86;margin:12px 0 28px;max-width:6.4em;text-shadow:0 6px 3",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 96,
+      "snippet": ".jtchip:hover{transform:translateY(-3px) scale(1.04);background:#fff}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 99,
+      "snippet": ".jtcard{position:relative;overflow:hidden;min-height:300px;display:grid;align-items:center;padding:44px 48px;border-radi",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 115,
+      "snippet": ".jtaw__in{height:100%;position:relative;background:#fff;border-radius:32px;padding:34px 30px 30px;box-shadow:0 30px 50px",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 116,
+      "snippet": ".jtaw__in:hover{border-color:var(--jt-sky2);box-shadow:0 40px 60px -30px rgba(20,60,100,.6)}",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 125,
+      "snippet": ".jtaw__tags li{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#eaf4fc;color:#0b",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 146,
+      "snippet": ".jtsoc__a{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#c80000;color:#fff;box-sha",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\juntos.css",
+      "line": 147,
+      "snippet": ".jtsoc__a:hover{transform:translateY(-8px) rotate(-8deg) scale(1.08);background:var(--jt-ink)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 7,
+      "snippet": ".xmhero__kicker{margin-top:18px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:#ffd1",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 8,
+      "snippet": ".xmhero__title{font-family:var(--disp);font-weight:800;font-variation-settings:\"wdth\" 78,\"opsz\" 96;text-transform:upperc",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 25,
+      "snippet": ".xmlights b{position:absolute;left:var(--l);top:40%;width:12px;height:18px;margin-left:-6px;border-radius:50% 50% 55% 55",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 50,
+      "snippet": ".xmeyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:#b80000}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "animate-layout",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 62,
+      "snippet": ".xmmoments li{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:18px 0;border-bottom:2px solid #111;transitio",
+      "message": "Width, height, position, or spacing animated. The browser lays out the page again on every frame.",
+      "fix": "Animate transform and opacity instead: scaleX for a progress bar, translate for a slide, grid-template-rows from 0fr to 1fr for an accordion."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 70,
+      "snippet": ".xmtoast__photo{position:relative;aspect-ratio:1000/940;overflow:hidden;border-radius:200px 36px 36px 36px;background:#e",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 114,
+      "snippet": ".xmstage__nav button:hover:not(:disabled){transform:scale(1.1)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 118,
+      "snippet": ".xmvasos{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;border-radius:40px;overflow:hidden;background:#e6000",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 122,
+      "snippet": ".xmbadge{display:inline-block;background:#ffd166;color:#4a1500;font-weight:800;font-size:13px;letter-spacing:.1em;text-t",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 137,
+      "snippet": ".xmstamp{border:3px solid #ff7a7a;color:#ff9a9a;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:8px",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 148,
+      "snippet": ".xmfield label,.xmchoice legend{font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#ffe6",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 168,
+      "snippet": ".xmcard:hover{transform:rotate(-1deg) scale(1.02)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 172,
+      "snippet": ".xmcard small{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--cacc)}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 176,
+      "snippet": ".xmcard__hash{position:relative;z-index:6;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;o",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "token-sprawl",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\navidad.css",
+      "line": 183,
+      "snippet": ".xmcard__tree::after{content:\"\";position:absolute;left:50%;bottom:-10px;width:12px;height:12px;translate:-50% 0;backgrou",
+      "message": "Many one-off corner radii or font weights in one stylesheet instead of a few steps from a scale (where the count passes the limit).",
+      "fix": "Pick a short scale, such as three radii and four weights, keep it in custom properties, and use only those. Merge values a pixel or fifty weight apart."
+    },
+    {
+      "rule": "count-up",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\pages\\Aliados.jsx",
+      "line": 276,
+      "snippet": "<CountUp to={YOUTH.value} prefix={YOUTH.prefix} />",
+      "message": "A number that counts up from zero when the page loads.",
+      "fix": "Show the final number at once. Animate a number only when it changes while the user watches, from the old value to the new one."
+    },
+    {
+      "rule": "count-up",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\pages\\JuntosEnTodas.jsx",
+      "line": 439,
+      "snippet": "<CountUp to={a.value} /> <small>{a.unit}</small>",
+      "message": "A number that counts up from zero when the page loads.",
+      "fix": "Show the final number at once. Animate a number only when it changes while the user watches, from the old value to the new one."
+    },
+    {
+      "rule": "count-up",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\pages\\Social.jsx",
+      "line": 322,
+      "snippet": "<CountUp to={A.stat.value} prefix={A.stat.prefix} />",
+      "message": "A number that counts up from zero when the page loads.",
+      "fix": "Show the final number at once. Animate a number only when it changes while the user watches, from the old value to the new one."
+    },
+    {
+      "rule": "invented-stat",
+      "family": "truthfulness",
+      "severity": "minor",
+      "file": "src\\pages\\Sustentabilidad.jsx",
+      "line": 165,
+      "snippet": "<text x=\"100\" y=\"150\" textAnchor=\"middle\" className=\"suviz__big\">",
+      "message": "Hard-coded statistic in the interface.",
+      "fix": "Compute it from real data, or mark it as placeholder content. Stat tiles with invented numbers mislead users."
+    },
+    {
+      "rule": "template-punctuation",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\pages\\Sustentabilidad.jsx",
+      "line": 415,
+      "snippet": "Agua · Envases · Emisiones",
+      "message": "Meta joined with middle dots, or an arrow glued to the end of a link or button label.",
+      "fix": "Put each piece of meta on its own line, in its own column, or after a label. Let the label say where it goes, without the arrow."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\social.css",
+      "line": 9,
+      "snippet": ".soeyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:#b80000}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\social.css",
+      "line": 39,
+      "snippet": ".sohero__kicker{margin-top:18px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:#fff;",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\social.css",
+      "line": 40,
+      "snippet": ".sohero__title{font-size:clamp(60px,9vw,150px);line-height:.86;margin:12px 0 22px;max-width:7em;text-shadow:0 6px 30px r",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\social.css",
+      "line": 48,
+      "snippet": ".sosticker img{position:absolute;inset:11%;width:78%;height:78%;object-fit:cover;border-radius:50%;border:6px solid #fff",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "glow-shadow",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\social.css",
+      "line": 72,
+      "snippet": ".sogesto{position:relative;background:#fff;padding:100px 0 90px;border-radius:60px 60px 0 0;margin-top:-20px;box-shadow:",
+      "message": "Colored glow shadow.",
+      "fix": "Shadows carry depth, not color: use the platform elevation or a soft neutral shadow, or remove it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\social.css",
+      "line": 76,
+      "snippet": ".sogbtn:hover{transform:translateY(-4px) scale(1.04);background:var(--c);box-shadow:0 14px 22px -12px var(--c)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\social.css",
+      "line": 135,
+      "snippet": ".soar__facts li:hover{transform:translateY(-4px) rotate(-2deg)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "token-sprawl",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\social.css",
+      "line": 207,
+      "snippet": ".sostage{min-height:340px;border-radius:30px;padding:70px 8px 0}",
+      "message": "Many one-off corner radii or font weights in one stylesheet instead of a few steps from a scale (where the count passes the limit).",
+      "fix": "Pick a short scale, such as three radii and four weights, keep it in custom properties, and use only those. Merge values a pixel or fifty weight apart."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 22,
+      "snippet": ".btn:hover{transform:translateY(-3px) scale(1.03)}.btn:active{transform:scale(.98)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "animate-layout",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 45,
+      "snippet": ".pick__ind{position:absolute;left:0;top:6px;bottom:6px;width:0;border-radius:999px;background:var(--ink);box-shadow:0 8p",
+      "message": "Width, height, position, or spacing animated. The browser lays out the page again on every frame.",
+      "fix": "Animate transform and opacity instead: scaleX for a progress bar, translate for a slide, grid-template-rows from 0fr to 1fr for an accordion."
+    },
+    {
+      "rule": "animate-layout",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 64,
+      "snippet": "@keyframes ring{0%{width:360px;height:360px;opacity:.9}100%{width:760px;height:760px;opacity:0}}",
+      "message": "Width, height, position, or spacing animated. The browser lays out the page again on every frame.",
+      "fix": "Animate transform and opacity instead: scaleX for a progress bar, translate for a slide, grid-template-rows from 0fr to 1fr for an accordion."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 72,
+      "snippet": ".pick__arrow:hover{transform:scale(1.1)}.pick__arrow--prev{left:-8px}.pick__arrow--next{right:-8px}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 77,
+      "snippet": ".lid:hover{transform:translateY(-4px)}.lid:hover img{transform:translateX(-50%) translateY(-5%)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 87,
+      "snippet": ".ribbon__i:hover,.ribbon__i:focus-visible{transform:scale(1.08);text-shadow:0 0 28px color-mix(in srgb,var(--c) 70%,tran",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 94,
+      "snippet": ".chip{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#d5d5d5;color:#1a1a1a;paddi",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 98,
+      "snippet": ".bt:hover{transform:translateY(-8px) rotate(-6deg);background:#fff;box-shadow:0 20px 30px -16px rgba(0,0,0,.4),0 0 0 4px",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "animate-layout",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 149,
+      "snippet": ".nav__burger span{position:absolute;left:14px;right:14px;height:2.5px;border-radius:2px;background:currentColor;transiti",
+      "message": "Width, height, position, or spacing animated. The browser lays out the page again on every frame.",
+      "fix": "Animate transform and opacity instead: scaleX for a progress bar, translate for a slide, grid-template-rows from 0fr to 1fr for an accordion."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 157,
+      "snippet": ".nav__sheet p{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd;margin-bottom:6px}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 171,
+      "snippet": ".phero__eyebrow{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;margin-top:8px}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 197,
+      "snippet": ".bcard:hover,.bcard:focus-visible{transform:translateY(-8px);background:#fff;border-color:var(--accent);box-shadow:0 26p",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 229,
+      "snippet": ".prod:hover{transform:translateY(-8px);box-shadow:0 36px 50px -30px rgba(0,0,0,.6)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 235,
+      "snippet": ".prod__tag{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#4f4f4f}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 243,
+      "snippet": ".prod__legal h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px;color:#111}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 254,
+      "snippet": ".camp__kicker{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:#ea0000}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 263,
+      "snippet": ".car__btn:hover{transform:scale(1.1)}.car__btn--prev{left:18px}.car__btn--next{right:18px}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "status-dot",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 265,
+      "snippet": ".car__dots button{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;paddin",
+      "message": "Small colored dot. Decorative dots next to labels are a common generated tell.",
+      "fix": "Keep it only if it shows a real status the user acts on, with a text label or shape, never color alone. Otherwise delete it."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 279,
+      "snippet": ".hubcard:hover{transform:translateY(-8px);box-shadow:0 34px 46px -30px rgba(0,0,0,.6)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "token-sprawl",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 298,
+      "snippet": ".gate select{min-height:48px;border-radius:14px;border:2px solid #111;padding:0 12px;font:inherit;background:#fff}",
+      "message": "Many one-off corner radii or font weights in one stylesheet instead of a few steps from a scale (where the count passes the limit).",
+      "fix": "Pick a short scale, such as three radii and four weights, keep it in custom properties, and use only those. Merge values a pixel or fifty weight apart."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 337,
+      "snippet": ".nav .mcard:hover,.nav .mcard:focus-visible{transform:translateY(-4px);background:#fff;box-shadow:0 22px 34px -20px rgba",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 359,
+      "snippet": ".bitem__tx b i{font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#f6e6d2;color:#",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 376,
+      "snippet": ".promoA__kicker{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;background:rgba(255,255,255",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\styles.css",
+      "line": 387,
+      "snippet": ".promoB__stamp{position:absolute;z-index:2;top:40px;left:50%;margin-left:-110px;transform:rotate(-9deg);border:4px solid",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 9,
+      "snippet": ".sueyebrow{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:#0b6a36}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "reduced-motion",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 17,
+      "snippet": ".suhero__pic img{object-fit:cover;object-position:50% 40%;animation:suzoom 18s ease-out both}",
+      "message": "Animation with no prefers-reduced-motion fallback (first use in this file).",
+      "fix": "Add a @media (prefers-reduced-motion: reduce) fallback, guard the class with a motion-reduce: variant, or check a reduced-motion hook in JS (useReducedMotion(), usePrefersReducedMotion(), usePreferredReducedMotion(), prefersReducedMotion.current, AccessibilityInfo)."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 31,
+      "snippet": ".sujump:hover{transform:translateY(-3px) scale(1.03);background:var(--su-cream)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 54,
+      "snippet": ".sutabs button:hover{transform:translateY(-4px)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 86,
+      "snippet": ".supanel__kicker{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px;color:var(--deep)}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 96,
+      "snippet": ".sustat__t b{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 107,
+      "snippet": ".suviz__small{font-family:var(--sans);font-weight:700;font-size:13px;fill:#fff;letter-spacing:.06em;text-transform:upper",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 142,
+      "snippet": ".supanel__h{font-family:var(--sans);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:v",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    },
+    {
+      "rule": "token-sprawl",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 149,
+      "snippet": ".suacc button i::before,.suacc button i::after{content:\"\";position:absolute;left:50%;top:50%;width:12px;height:2.5px;mar",
+      "message": "Many one-off corner radii or font weights in one stylesheet instead of a few steps from a scale (where the count passes the limit).",
+      "fix": "Pick a short scale, such as three radii and four weights, keep it in custom properties, and use only those. Merge values a pixel or fifty weight apart."
+    },
+    {
+      "rule": "hover-scale",
+      "family": "motion",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 180,
+      "snippet": ".sunext:hover,.sunext:focus-visible{transform:translateY(-8px) rotate(-.4deg)}",
+      "message": "Cards that grow on hover.",
+      "fix": "Show hover with a quick color or surface change. Keep scale for a small press-down on buttons."
+    },
+    {
+      "rule": "tracked-caps-label",
+      "family": "looks-generated",
+      "severity": "minor",
+      "file": "src\\sustentabilidad.css",
+      "line": 187,
+      "snippet": ".sunext__tx small{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;opacity:.9}",
+      "message": "Small label in tracked capitals, the eyebrow above every section.",
+      "fix": "Use sentence case in the body face, one step smaller, without letter spacing. Or delete the label and let the heading carry the section."
+    }
+  ]
+}
