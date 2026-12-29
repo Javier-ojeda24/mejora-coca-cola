@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { SITE, asset } from "../data/products.js";
+import { asset } from "../data/products.js";
 import { reduced } from "../hooks/useReveal.js";
 
 /** Secondary navigation inside a brand (e.g. Fanta | Productos). */
@@ -140,6 +140,11 @@ export function Campaigns({ items }) {
                   {c.cta}
                 </a>
               )}
+              {c.cta && c.route && (
+                <Link className="btn btn--red" to={c.route}>
+                  {c.cta}
+                </Link>
+              )}
               {c.cta && c.to && (
                 <Link className="btn btn--red" to={`/brands/${c.to}`}>
                   {c.cta}
@@ -185,22 +190,62 @@ export function Recycle({ r }) {
   );
 }
 
-export function Social({ links }) {
+const SOC_ICONS = {
+  facebook: <path d="M14 8.5V7c0-.8.2-1.2 1.3-1.2H17V3h-2.5C11.8 3 10.6 4.6 10.6 6.8v1.7H8.5v3h2.1V21H14v-9.5h2.6l.4-3z" />,
+  instagram: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
+      <circle cx="17.2" cy="6.8" r="1.2" />
+    </>
+  ),
+  youtube: (
+    <>
+      <path d="M21.6 7.6a2.6 2.6 0 0 0-1.8-1.8C18.2 5.4 12 5.4 12 5.4s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.6C2 9.2 2 12 2 12s0 2.8.4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8c.4-1.6.4-4.4.4-4.4s0-2.8-.4-4.4z" />
+      <path d="m10 15 5-3-5-3z" style={{ fill: "var(--k)" }} />
+    </>
+  ),
+};
+const socIcon = (label) => SOC_ICONS[Object.keys(SOC_ICONS).find((k) => label.toLowerCase().includes(k))] || <path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />;
+
+/** Social band colours per brand: [background, ink (text, icon discs, snow), glow]. Same palette as each brand's hero. */
+const SOC_PALETTE = {
+  "coca-cola": ["#ea0000", "#ffffff", "#ff4d4d"],
+  fanta: ["#f58220", "#2a1205", "#ffb066"],
+  sprite: ["#067a38", "#ffffff", "#7be05a"],
+  powerade: ["#0a4fd6", "#ffffff", "#4fa3ff"],
+  smartwater: ["#bfe3f5", "#06304a", "#ffffff"],
+  ades: ["#f58a1f", "#2a1205", "#ffc27a"],
+};
+
+export function Social({ links, brand = "coca-cola" }) {
+  const [b, k, g] = SOC_PALETTE[brand] || SOC_PALETTE["coca-cola"];
   if (!links?.length) return null;
   return (
     <section className="sec soc" aria-labelledby="h-soc">
-      <h2 id="h-soc" data-reveal>
-        Seguí nuestras redes
-      </h2>
-      <ul data-reveal>
-        {links.map((l) => (
-          <li key={l.label}>
-            <a className="btn btn--line" href={l.href}>
-              {l.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="soc__band" data-reveal style={{ "--b": b, "--k": k, "--g": g }}>
+        <div className="soc__snow" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, i) => (
+            <i key={i} style={{ "--i": i }} />
+          ))}
+        </div>
+        <h2 id="h-soc">Seguí nuestras redes</h2>
+        <p className="soc__lead">Sumate y compartí tus momentos.</p>
+        <ul>
+          {links.map((l) => (
+            <li key={l.label}>
+              <a className="soc__btn" href={l.href} target="_blank" rel="noopener noreferrer">
+                <span className="soc__ic">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    {socIcon(l.label)}
+                  </svg>
+                </span>
+                <span>{l.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -216,4 +261,3 @@ export function BackLink({ back }) {
   );
 }
 
-export const officialUrl = (p) => `${SITE}${p}`;

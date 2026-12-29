@@ -1,7 +1,7 @@
 // Catalogue of the brands section of coca-cola.com/ar/es (all copy, names and legal text come from the official pages).
 // Product description + nutrition paragraphs live in nutrition.json (generated from the crawled pages).
 import nutrition from "./nutrition.json";
-import { asset, SITE } from "./products.js";
+import { asset } from "./products.js";
 
 // desc / formats are optional overrides (Schweppes comes from the store catalogue, not from the brand pages).
 const P = (id, brand, name, tag, big, bg, ink, glow, file, desc, formats) => ({
@@ -76,8 +76,6 @@ export const BRANDS_INFO = {
   smartwater: { id: "smartwater", name: "smartwater", logo: "smartwater-logo_750x750.png", social: [ig("smartwaterar")] },
 };
 
-const OFFICIAL = (p) => `${SITE}${p}`;
-
 // Page tree. key = path after /brands/. type: brand | line | hub | gate
 export const PAGES = {
   "coca-cola": {
@@ -86,10 +84,10 @@ export const PAGES = {
     products: prods(["coca-original", "coca-zero", "coca-liviano"]),
     productsTitle: "Productos",
     campaigns: [
-      { img: "b-xmas.jpg", alt: "Familia brindando en una mesa navideña", title: "¡La espera terminó!", text: "En estas fiestas, conectá con la magia y creá recuerdos inolvidables.", cta: "Sumate", href: OFFICIAL("/offerings/navidad") },
-      { img: "b-lolla.webp", alt: "Coca‑Cola Lollapalooza", title: "¡Se viene el Lollapalooza!", text: "Guardá tus tapas doradas. Muy pronto vas a conocer todas las novedades.", cta: "Conocé Coke Studio", href: OFFICIAL("/offerings/coke-studio") },
+      { img: "b-xmas.jpg", alt: "Familia brindando en una mesa navideña", title: "La espera terminó", text: "En estas fiestas, conectá con la magia y creá recuerdos inolvidables.", cta: "Sumate", route: "/navidad" },
+      { img: "b-lolla.webp", alt: "Coca‑Cola Lollapalooza", title: "Se viene el Lollapalooza", text: "Guardá tus tapas doradas. Muy pronto vas a conocer todas las novedades.", cta: "Conocé Coke Studio", route: "/coke-studio" },
     ],
-    teaser: { img: "b-lasagna.webp", alt: "Mesa con lasaña para compartir", title: "Hay momentos que merecen una pausa", text: "Frená, disfrutá lo que tienes enfrente y hacé de tu comida un momento especial con Coca‑Cola.", cta: "Descubre", href: OFFICIAL("/offerings/coca-cola-y-tus-comidas") },
+    teaser: { img: "b-lasagna.webp", alt: "Mesa con lasaña para compartir", title: "Hay momentos que merecen una pausa", text: "Frená, disfrutá lo que tienes enfrente y hacé de tu comida un momento especial con Coca‑Cola.", cta: "Descubre", route: "/coca-cola-y-tus-comidas" },
   },
   fanta: {
     type: "brand", brand: "fanta", crumb: "Fanta Naranja Sin Azúcares",

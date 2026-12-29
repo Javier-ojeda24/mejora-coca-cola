@@ -5,15 +5,15 @@ import { SHOP, SITE, asset } from "../data/products.js";
 // Same navigation as coca-cola.com/ar/es. Sections that are not rebuilt yet point to the official site.
 // Descriptions are the official page copy (meta description / page text); images come from the same pages.
 const DISCOVER = [
-  { label: "Navidad", img: "b-xmas.jpg", href: `${SITE}/offerings/navidad`, text: "¡La espera terminó! En estas fiestas, conectá con la magia y creá recuerdos inolvidables." },
-  { label: "Coca‑Cola y tus comidas", img: "b-lasagna.webp", href: `${SITE}/offerings/coca-cola-y-tus-comidas`, text: "Hay momentos que merecen una pausa: hacé de tu comida un momento especial." },
-  { label: "Juntos en Todas", img: "nav-juntos.webp", href: `${SITE}/offerings/juntos-en-todas`, text: "Celebrá cada momento con Coca‑Cola y viví la magia de compartir cada experiencia." },
-  { label: "Coke Studio", img: "coke-studio.jpg", href: `${SITE}/offerings/coke-studio`, text: "Explorá la magia de la música con Coke Studio Argentina. Descubrí lo último en festivales." },
+  { label: "Navidad", img: "b-xmas.jpg", to: "/navidad", href: `${SITE}/offerings/navidad`, text: "La espera terminó. En estas fiestas, conectá con la magia y creá recuerdos inolvidables." },
+  { label: "Coca‑Cola y tus comidas", img: "b-lasagna.webp", to: "/coca-cola-y-tus-comidas", href: `${SITE}/offerings/coca-cola-y-tus-comidas`, text: "Hay momentos que merecen una pausa: hacé de tu comida un momento especial." },
+  { label: "Juntos en Todas", img: "nav-juntos.webp", to: "/juntos-en-todas", href: `${SITE}/offerings/juntos-en-todas`, text: "Celebrá cada momento con Coca‑Cola y viví la magia de compartir cada experiencia." },
+  { label: "Coke Studio", img: "coke-studio.jpg", to: "/coke-studio", href: `${SITE}/offerings/coke-studio`, text: "Explorá la magia de la música con Coke Studio Argentina. Descubrí lo último en festivales." },
 ];
 const IMPACT = [
-  { label: "Sustentabilidad", img: "nav-sust.webp", href: `${SITE}/sustainability`, text: "Agua, envases y emisiones." },
-  { label: "Social", img: "nav-social.webp", href: `${SITE}/social`, text: "Diversidad e inclusión: un entorno diverso y equitativo nos fortalece." },
-  { label: "Aliados por el agua", img: "nav-aliados.webp", href: `${SITE}/sustainability/aliados`, text: "Conocé más sobre esta iniciativa." },
+  { label: "Sustentabilidad", img: "nav-sust.webp", to: "/sustainability", href: `${SITE}/sustainability`, text: "Agua, envases y emisiones." },
+  { label: "Social", img: "nav-social.webp", to: "/social", href: `${SITE}/social`, text: "Diversidad e inclusión: un entorno diverso y equitativo nos fortalece." },
+  { label: "Aliados por el agua", img: "nav-aliados.webp", to: "/sustainability/aliados", href: `${SITE}/sustainability/aliados`, text: "Conocé más sobre esta iniciativa." },
 ];
 const BUY = [
   { label: "Tienda online", href: SHOP, text: "Pedí online en tienda.coca-cola.com.ar.", icon: "cart" },
@@ -54,7 +54,12 @@ function Dropdown({ wide, panelClass = "", children, panel }) {
   useEffect(() => {
     if (!open) return;
     const close = (e) => {
-      if (e.type === "keydown" ? e.key === "Escape" : !ref.current?.contains(e.target)) setOpen(false);
+      if (e.type === "keydown") {
+        if (e.key !== "Escape") return;
+        setOpen(false);
+        // Return focus to the trigger when it was inside the panel.
+        if (ref.current?.contains(document.activeElement)) ref.current.querySelector("button")?.focus();
+      } else if (!ref.current?.contains(e.target)) setOpen(false);
     };
     document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", close);
@@ -71,7 +76,7 @@ function Dropdown({ wide, panelClass = "", children, panel }) {
       onMouseLeave={hideSoon}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
     >
-      {children({ open, toggle: () => setOpen((v) => !v) })}
+      {children({ open, toggle: () => setOpen((v) => !v), show })}
       <div className={`nav__pop ${panelClass}`} hidden={!open}>
         {panel}
       </div>
@@ -79,20 +84,39 @@ function Dropdown({ wide, panelClass = "", children, panel }) {
   );
 }
 
-function MegaCards({ title, lead, items, allHref, allLabel }) {
+/** Internal route when the item has `to`, otherwise a plain link to the official site. */
+function MaybeLink({ it, className, children }) {
+  return it.to ? (
+    <Link className={className} to={it.to}>
+      {children}
+    </Link>
+  ) : (
+    <a className={className} href={it.href}>
+      {children}
+    </a>
+  );
+}
+
+function MegaCards({ title, lead, items, allHref, allTo, allLabel }) {
   return (
     <>
       <div className="mega__head">
         <p className="mega__title">{title}</p>
         <p className="mega__lead">{lead}</p>
-        <a className="mega__all" href={allHref}>
-          {allLabel} <span aria-hidden="true">→</span>
-        </a>
+        {allTo ? (
+          <Link className="mega__all" to={allTo}>
+            {allLabel} <span aria-hidden="true">→</span>
+          </Link>
+        ) : (
+          <a className="mega__all" href={allHref}>
+            {allLabel} <span aria-hidden="true">→</span>
+          </a>
+        )}
       </div>
       <ul className="mega__grid" style={{ "--n": items.length }}>
         {items.map((it, i) => (
           <li key={it.label} style={{ "--i": i }}>
-            <a className="mcard" href={it.href}>
+            <MaybeLink className="mcard" it={it}>
               <span className="mcard__img">
                 <img src={asset(it.img)} alt="" loading="lazy" />
               </span>
@@ -103,7 +127,7 @@ function MegaCards({ title, lead, items, allHref, allLabel }) {
               <span className="mcard__go" aria-hidden="true">
                 →
               </span>
-            </a>
+            </MaybeLink>
           </li>
         ))}
       </ul>
@@ -114,16 +138,35 @@ function MegaCards({ title, lead, items, allHref, allLabel }) {
 export default function Header() {
   const [sheet, setSheet] = useState(false);
   const { pathname } = useLocation();
+  const burgerRef = useRef(null);
+  const sheetRef = useRef(null);
   useEffect(() => setSheet(false), [pathname]);
   useEffect(() => {
     if (!sheet) return;
-    const onKey = (e) => e.key === "Escape" && setSheet(false);
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      setSheet(false);
+      burgerRef.current?.focus();
+    };
+    // The sheet only exists on small screens: close it if the viewport grows past that.
+    const mq = window.matchMedia("(max-width: 900px)");
+    const onMq = () => !mq.matches && setSheet(false);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    sheetRef.current?.querySelector("a")?.focus();
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
   }, [sheet]);
 
-  const trigger = (label) => ({ open, toggle }) => (
-    <button type="button" className="l nav__btn" aria-expanded={open} aria-haspopup="true" onClick={toggle}>
+  // With a mouse the menu already opened on hover, so a click must keep it open; keyboard and touch still toggle.
+  const onTrigger = (toggle, show) => (e) => (window.matchMedia("(hover: hover)").matches && e.detail > 0 ? show() : toggle());
+  const trigger = (label) => ({ open, toggle, show }) => (
+    <button type="button" className="l nav__btn" aria-expanded={open} aria-haspopup="true" onClick={onTrigger(toggle, show)}>
       {label}
       <Chevron />
     </button>
@@ -145,7 +188,7 @@ export default function Header() {
           <Dropdown wide panelClass="mega" panel={<MegaCards title="Descubrí" lead="Campañas, momentos y música de Coca‑Cola Argentina." items={DISCOVER} allHref={SITE} allLabel="Ver todo en coca-cola.com" />}>
             {trigger("Descubrí")}
           </Dropdown>
-          <Dropdown wide panelClass="mega mega--3" panel={<MegaCards title="Impacto" lead="Lo que hacemos por el agua, el planeta y las personas." items={IMPACT} allHref={`${SITE}/sustainability`} allLabel="Ver sustentabilidad" />}>
+          <Dropdown wide panelClass="mega mega--3" panel={<MegaCards title="Impacto" lead="Lo que hacemos por el agua, el planeta y las personas." items={IMPACT} allHref={`${SITE}/sustainability`} allTo="/sustainability" allLabel="Ver sustentabilidad" />}>
             {trigger("Impacto")}
           </Dropdown>
           <Dropdown
@@ -173,12 +216,12 @@ export default function Header() {
               </ul>
             }
           >
-            {({ open, toggle }) => (
+            {({ open, toggle, show }) => (
               <span className="nav__split">
                 <a className="btn btn--ink nav__buy" href={SHOP}>
                   Comprar
                 </a>
-                <button type="button" className="nav__more" aria-expanded={open} aria-haspopup="true" aria-label="Más opciones para comprar" onClick={toggle}>
+                <button type="button" className="nav__more" aria-expanded={open} aria-haspopup="true" aria-label="Más opciones para comprar" onClick={onTrigger(toggle, show)}>
                   <Chevron />
                 </button>
               </span>
@@ -187,12 +230,12 @@ export default function Header() {
         </ul>
       </nav>
 
-      <button type="button" className="nav__burger" aria-expanded={sheet} aria-controls="nav-sheet" aria-label={sheet ? "Cerrar menú" : "Abrir menú"} onClick={() => setSheet((v) => !v)}>
+      <button type="button" className="nav__burger" ref={burgerRef} aria-expanded={sheet} aria-controls="nav-sheet" aria-label={sheet ? "Cerrar menú" : "Abrir menú"} onClick={() => setSheet((v) => !v)}>
         <span />
         <span />
       </button>
 
-      <div id="nav-sheet" className="nav__sheet" hidden={!sheet}>
+      <div id="nav-sheet" className="nav__sheet" ref={sheetRef} hidden={!sheet}>
         <Link to="/brands">Marcas</Link>
         {[
           ["Descubrí", DISCOVER],
@@ -202,9 +245,9 @@ export default function Header() {
           <div key={title}>
             <p>{title}</p>
             {items.map((it) => (
-              <a key={it.label} href={it.href}>
+              <MaybeLink key={it.label} it={it}>
                 {it.label}
-              </a>
+              </MaybeLink>
             ))}
           </div>
         ))}

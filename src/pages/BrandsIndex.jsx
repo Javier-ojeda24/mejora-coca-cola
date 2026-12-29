@@ -28,7 +28,7 @@ export default function BrandsIndex() {
   // Arrow-key navigation between tabs (WAI-ARIA tabs pattern).
   const onTabKey = (e) => {
     const i = CATEGORIES.findIndex((c) => c.id === cat);
-    const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
+    const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? CATEGORIES.length - 1 : null;
     if (next === null) return;
     e.preventDefault();
     const target = CATEGORIES[(next + CATEGORIES.length) % CATEGORIES.length];
@@ -78,7 +78,8 @@ export default function BrandsIndex() {
           Mostrando {list.length} {list.length === 1 ? "marca" : "marcas"}
         </p>
 
-        <ul className="bgrid" id="brand-panel" role="tabpanel" aria-labelledby={`tab-${cat}`} key={`${cat}-${sort}`}>
+        <div id="brand-panel" role="tabpanel" aria-labelledby={`tab-${cat}`}>
+        <ul className="bgrid" key={`${cat}-${sort}`}>
           {list.map((b, i) => (
             <li key={b.id} style={{ "--accent": ACCENT[b.id], "--i": i }}>
               <Link className="bcard" to={`/brands/${b.id}`}>
@@ -95,7 +96,10 @@ export default function BrandsIndex() {
                     </span>
                   )}
                   <span className="bcard__go" aria-hidden="true">
-                    Ver marca →
+                    Ver marca{" "}
+                    <svg width="16" height="16" viewBox="0 0 24 24" style={{ verticalAlign: "-2px" }} aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </span>
                 </span>
                 <span className="sr-only">Ver la marca {b.name}</span>
@@ -103,6 +107,7 @@ export default function BrandsIndex() {
             </li>
           ))}
         </ul>
+        </div>
       </section>
     </>
   );

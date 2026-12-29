@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { BRANDS, BRAND_LOGOS, SITE, asset } from "../data/products.js";
-import { reduced } from "../hooks/useReveal.js";
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -43,25 +42,6 @@ export function Ribbon() {
   );
 }
 
-// Subtle 3D tilt that follows the pointer.
-function tiltHandlers() {
-  if (reduced()) return {};
-  return {
-    onPointerMove: (e) => {
-      const c = e.currentTarget;
-      const r = c.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      c.style.setProperty("--rx", `${(-y * 7).toFixed(2)}deg`);
-      c.style.setProperty("--ry", `${(x * 9).toFixed(2)}deg`);
-    },
-    onPointerLeave: (e) => {
-      e.currentTarget.style.setProperty("--rx", "0deg");
-      e.currentTarget.style.setProperty("--ry", "0deg");
-    },
-  };
-}
-
 export function Promos() {
   const bubbles = [
     { "--s": "26px", "--l": "8%", "--d": "9s", "--dl": "-2s", "--dx": "20px" },
@@ -81,7 +61,7 @@ export function Promos() {
       </div>
 
       <div className="promos2__grid">
-        <article className="promoA" data-reveal {...tiltHandlers()}>
+        <article className="promoA" data-reveal>
           <svg className="promoA__ribbon" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
             <path d="M470 0V440M492 0V440" stroke="#fff" strokeWidth="5" opacity=".28" />
             <path d="M-20 360 330 440M-20 392 250 440" stroke="#fff" strokeWidth="5" opacity=".22" />
@@ -93,19 +73,19 @@ export function Promos() {
             <p className="promoA__kicker">Navidad</p>
             <h3>Promo Vasos</h3>
             <p>Coleccionalos y disfrutá las fiestas.</p>
-            <a className="btn btn--white" href={`${SITE}/offerings/navidad/promo-vasos`}>
+            <Link className="btn btn--white" to="/navidad" state={{ scroll: "promos" }}>
               Conseguí los tuyos
               <Arrow />
-            </a>
+            </Link>
           </div>
           <div className="promoA__img">
             <img src={asset("promo-vasos.jpg")} alt="Dos vasos Coca-Cola coleccionables sobre fondo rojo con moño" loading="lazy" />
           </div>
         </article>
 
-        <article className="promoB" data-reveal {...tiltHandlers()}>
+        <article className="promoB" data-reveal>
           <div className="promoB__img">
-            <img src={asset("promo-regalo.png")} alt="Promoción El Regalo Más Esperado, ya finalizada" loading="lazy" />
+            <img src={asset("promo-regalo.webp")} alt="Promoción El Regalo Más Esperado, ya finalizada" loading="lazy" />
           </div>
           <span className="promoB__stamp" aria-hidden="true">
             Finalizada
@@ -143,20 +123,20 @@ export function Brands() {
 
 export function Impact() {
   const rows = [
-    ["01", "Sustentabilidad", `${SITE}/sustainability`],
-    ["02", "Social", `${SITE}/social`],
-    ["03", "Aliados por el agua", `${SITE}/sustainability/aliados`],
+    ["01", "Sustentabilidad", "/sustainability"],
+    ["02", "Social", "/social"],
+    ["03", "Aliados por el agua", "/sustainability/aliados"],
   ];
   return (
     <section className="sec" aria-labelledby="h-imp" style={{ paddingTop: 60 }}>
       <h2 id="h-imp" data-reveal>Impacto</h2>
       <div className="impact">
-        {rows.map(([n, t, href]) => (
-          <a key={n} className="row" data-reveal href={href}>
+        {rows.map(([n, t, to]) => (
+          <Link key={n} className="row" data-reveal to={to}>
             <b>{n}</b>
             <span className="t">{t}</span>
             <Arrow />
-          </a>
+          </Link>
         ))}
       </div>
     </section>
@@ -170,7 +150,7 @@ export function Studio() {
       <div className="studio__in">
         <img data-reveal src={asset("coke-studio.jpg")} alt="Baterista dentro de una esfera con el logo Coke Studio y Lollapalooza Argentina" loading="lazy" />
         <div data-reveal>
-          <p style={{ fontWeight: 800, letterSpacing: ".12em", textTransform: "uppercase", fontSize: 14, color: "#ff8a8a", margin: 0 }}>
+          <p style={{ fontWeight: 800, letterSpacing: ".02em", fontSize: 15, color: "#ff8a8a", margin: 0 }}>
             Experiencia Coca‑Cola Argentina
           </p>
           <h2 id="h-st">Coke Studio</h2>
@@ -179,7 +159,7 @@ export function Studio() {
             <br />
             Sesiones exclusivas, colaboraciones únicas y más.
           </p>
-          <a className="btn btn--red" href={`${SITE}/offerings/coke-studio`}>Explorar</a>
+          <Link className="btn btn--red" to="/coke-studio">Explorar</Link>
         </div>
       </div>
     </section>
@@ -220,7 +200,7 @@ export function Footer() {
             <h4>Legal</h4>
             <ul>
               <li><a href={`${SITE}/legal/terms-of-service`}>Términos de Uso</a></li>
-              <li><a href="#">Configuración de cookies</a></li>
+              <li><a href="https://datatrust.coca-cola.com/xg/es#global-privacy-notices">Configuración de cookies</a></li>
               <li><a href="https://datatrust.coca-cola.com/xg/es#global-privacy-notices">Aviso de privacidad del consumidor</a></li>
               <li><a href="https://datatrust.coca-cola.com/xg/es#global-privacy-notices">Aviso de cookies</a></li>
             </ul>

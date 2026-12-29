@@ -1,3 +1,4 @@
+import DateSelect from "../components/DateSelect.jsx";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Selector from "../components/Selector.jsx";
@@ -36,7 +37,7 @@ function BrandHero({ page, path }) {
       heading={heading}
       label={`Productos de ${brand.name}`}
       waveFill="#ffffff"
-      ctaLabel={page.hubOnly ? "Ver productos" : "Comprar ahora"}
+      ctaLabel={"Comprar ahora"}
       ctaHref={page.shop}
     />
   );
@@ -73,12 +74,11 @@ function BrandPage({ page, path }) {
         />
       )}
       {page.productsTitle && <ProductGrid id="h-prod" title={page.productsTitle} products={page.products} />}
-      {page.sourceNote && <p className="srcnote">{page.sourceNote}</p>}
       {page.recycle && <Recycle r={page.recycle} />}
       {page.teaser && (
         <Campaigns items={[{ ...page.teaser, kicker: undefined }]} />
       )}
-      <Social links={brand.social} />
+      <Social links={brand.social} brand={brand.id} />
     </>
   );
 }
@@ -87,7 +87,7 @@ function HubPage({ page, path }) {
   const brand = BRANDS_INFO[page.brand];
   return (
     <>
-      {page.hero === false ? null : <BrandHero page={{ ...page, hubOnly: false }} path={path} />}
+      {page.hero === false ? null : <BrandHero page={page} path={path} />}
       {page.heroImg && <Banner img={page.heroImg} alt={page.h1} />}
       <section className="sec" aria-labelledby="h-hub">
         <h2 id="h-hub" data-reveal>
@@ -109,7 +109,7 @@ function HubPage({ page, path }) {
         </div>
       </section>
       <BackLink back={page.back} />
-      <Social links={brand.social} />
+      <Social links={brand.social} brand={brand.id} />
     </>
   );
 }
@@ -135,10 +135,13 @@ function LinePage({ page, path }) {
       )}
       <ProductGrid id="h-line" title={page.products.length > 1 ? "Productos" : "Producto"} products={page.products} />
       <BackLink back={page.back} />
-      <Social links={brand.social} />
+      <Social links={brand.social} brand={brand.id} />
     </>
   );
 }
+
+// Schweppes: near-black with its yellow as the glow/accent (the gate dropdowns pick it up through --glow).
+const SCHWEPPES_PALETTE = ["#0e0c05", "#ffffff", "#f2c200"];
 
 const MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
@@ -186,7 +189,7 @@ function AgeGate({ page }) {
   if (passed) return <BrandPage page={page.content} path="schweppes" />;
 
   return (
-    <PageHero tone="dark" crumbs={[{ label: "Coca‑Cola AR", to: "/" }, { label: "Nuestras marcas y productos", to: "/brands" }, { label: "Schweppes" }]} title="Schweppes">
+    <PageHero palette={SCHWEPPES_PALETTE} crumbs={[{ label: "Coca‑Cola AR", to: "/" }, { label: "Nuestras marcas y productos", to: "/brands" }, { label: "Schweppes" }]} title="Schweppes">
       <div className="gate" data-reveal>
         <span className="bhead__logo">
           <img src={asset(BRANDS_INFO.schweppes.logo)} alt="Logo de Schweppes" />
@@ -205,33 +208,21 @@ function AgeGate({ page }) {
             <h2>Para acceder al contenido, por favor introduzca su fecha de nacimiento</h2>
             <fieldset>
               <legend className="sr-only">Fecha de nacimiento</legend>
-              <label>
-                <span>Día</span>
-                <select value={d} onChange={(e) => setD(e.target.value)} required>
-                  <option value="">DD</option>
-                  {Array.from({ length: 31 }, (_, i) => (
-                    <option key={i + 1} value={i + 1}>{String(i + 1).padStart(2, "0")}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>Mes</span>
-                <select value={m} onChange={(e) => setM(e.target.value)} required>
-                  <option value="">MM</option>
-                  {MONTHS.map((mo, i) => (
-                    <option key={mo} value={i + 1}>{mo}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                <span>Año</span>
-                <select value={y} onChange={(e) => setY(e.target.value)} required>
-                  <option value="">YYYY</option>
-                  {Array.from({ length: 100 }, (_, i) => thisYear - i).map((yy) => (
-                    <option key={yy} value={yy}>{yy}</option>
-                  ))}
-                </select>
-              </label>
+              <DateSelect
+                label="Día"
+                placeholder="DD"
+                value={d}
+                onChange={setD}
+                options={Array.from({ length: 31 }, (_, i) => ({ value: i + 1, label: String(i + 1).padStart(2, "0") }))}
+              />
+              <DateSelect label="Mes" placeholder="MM" value={m} onChange={setM} options={MONTHS.map((mo, i) => ({ value: i + 1, label: mo }))} />
+              <DateSelect
+                label="Año"
+                placeholder="YYYY"
+                value={y}
+                onChange={setY}
+                options={Array.from({ length: 100 }, (_, i) => ({ value: thisYear - i, label: String(thisYear - i) }))}
+              />
             </fieldset>
             {state === "invalid" && (
               <p className="gate__err" role="alert">
@@ -241,7 +232,7 @@ function AgeGate({ page }) {
             <button className="btn btn--red" type="submit">
               Confirmar
             </button>
-            <p className="gate__foot">¡Tome con responsabilidad!</p>
+            <p className="gate__foot">Tome con responsabilidad</p>
           </form>
         )}
       </div>
