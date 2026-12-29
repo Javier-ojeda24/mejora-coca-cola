@@ -26,10 +26,10 @@
 .suhero__text{font-size:clamp(16px,1.3vw,19px);max-width:36em;margin-top:12px;color:#e3f3e8;animation:surise 1s var(--ease) .95s both}
 .suhero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;animation:surise 1s var(--ease) 1.1s both}
 .sujump{--tone:#1fb5a3;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 18px;border-radius:999px;background:#fff;color:#0b3d22;font-weight:800;font-size:16px;transition:transform .3s var(--boing),background .2s,color .2s}
-.sujump i{width:16px;height:16px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 30%,#fff)}
+.sujump i{width:16px;height:16px;border-radius:50%;background:var(--tone)}
 .sujump svg{transition:transform .3s var(--boing)}
 .sujump:hover{transform:translateY(-2px);background:var(--su-cream)}
-.sujump:hover svg{transform:translateY(3px) rotate(90deg)}
+.sujump:hover svg{transform:translateY(3px)}
 .sujump:active{transform:scale(.98)}
 
 /* marquee */
@@ -51,7 +51,7 @@
 .sutabs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
 .sutab,.sutabs button{--tone:#1fb5a3;--deep:#0b5f63;--soft:#d7f3ef;position:relative;display:flex;align-items:center;gap:16px;padding:16px 22px;min-height:88px;border-radius:26px;background:#fff;color:var(--su-ink);border:2px solid color-mix(in srgb,var(--tone) 35%,#fff);box-shadow:0 12px 24px -18px rgba(11,61,34,.5);text-align:left;transition:transform .45s var(--boing),background .35s,color .35s,border-color .35s,box-shadow .35s}
 .sutabs button b{font-size:clamp(24px,2.6vw,40px);line-height:1}
-.sutabs button:hover{transform:translateY(-4px)}
+.sutabs button:hover{transform:translateY(-2px)}
 .sutabs button[aria-selected="true"]{background:var(--tone);color:#fff;border-color:var(--tone);transform:translateY(-2px);box-shadow:0 20px 30px -20px rgba(0,0,0,.45)}
 .sutabs button[aria-selected="true"] b{color:inherit}
 #sutab-agua[aria-selected="true"],#sutab-envases[aria-selected="true"]{color:#06281a}

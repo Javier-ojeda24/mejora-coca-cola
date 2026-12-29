@@ -75,7 +75,7 @@ body{font-family:var(--sans);color:#0b0b0b;background:#fff;line-height:1.5;-webk
 .pick__rail{grid-area:rail;justify-self:end;display:grid;grid-template-columns:repeat(2,58px);gap:14px;padding:6px;position:relative;z-index:3}
 .lid{width:58px;height:58px;border-radius:50%;overflow:hidden;position:relative;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 14px -6px rgba(0,0,0,.5);transition:transform .45s var(--boing),box-shadow .3s}
 .lid img{position:absolute;left:50%;top:8%;height:140%;width:auto;transform:translateX(-50%);transition:transform .45s var(--boing)}
-.lid:hover{transform:translateY(-4px)}.lid:hover img{transform:translateX(-50%) translateY(-5%)}
+.lid:hover{transform:translateY(-2px)}.lid:hover img{transform:translateX(-50%) translateY(-5%)}
 .lid.is-on{box-shadow:0 0 0 4px var(--ink),0 12px 20px -6px rgba(0,0,0,.5);transform:scale(1.1)}
 .bub{position:absolute;bottom:-40px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.75),rgba(255,255,255,.12) 60%,transparent 70%);border:1px solid rgba(255,255,255,.4);animation:rise var(--d) linear var(--dl) infinite;z-index:1;pointer-events:none}
 @keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),-980px);opacity:0}}
@@ -294,7 +294,7 @@ body{font-family:var(--sans);color:#0b0b0b;background:#fff;line-height:1.5;-webk
 .soc__btn{text-decoration:none;display:grid;justify-items:center;gap:12px;font-weight:800;font-size:16px;color:var(--k);border-radius:16px}
 .soc__ic{width:84px;height:84px;border-radius:50%;background:var(--k);color:var(--b);display:grid;place-items:center;box-shadow:0 16px 26px -14px rgba(0,0,0,.6);transition:transform .45s var(--boing),box-shadow .3s}
 .soc__ic svg{width:38px;height:38px}
-.soc__btn:hover .soc__ic,.soc__btn:focus-visible .soc__ic{transform:translateY(-6px) rotate(-8deg) scale(1.06);box-shadow:0 24px 30px -14px rgba(0,0,0,.65)}
+.soc__btn:hover .soc__ic,.soc__btn:focus-visible .soc__ic{transform:translateY(-2px);box-shadow:0 20px 28px -14px rgba(0,0,0,.65)}
 .soc__btn:focus-visible{outline:3px solid var(--k);outline-offset:6px}
 .soc__snow{position:absolute;inset:0;z-index:1;pointer-events:none}
 .soc__snow i{position:absolute;top:-14px;left:calc(var(--i)*7.4% + 1%);width:5px;height:5px;border-radius:50%;background:var(--k);opacity:0;animation:socfall calc(7s + var(--i)*.45s) linear calc(var(--i)*-1.3s) infinite}

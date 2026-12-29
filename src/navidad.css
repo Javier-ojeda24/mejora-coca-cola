@@ -167,7 +167,7 @@
 .xmstatus{min-height:1.6em;margin-top:12px;font-weight:700;color:#fff}
 .xmcardmk__prev{position:sticky;top:40px;display:grid;justify-items:center}
 .xmcard{--cbg:#e60000;--cink:#fff;--cacc:#ffd166;position:relative;overflow:hidden;width:min(400px,100%);aspect-ratio:4/5;border-radius:28px;background:radial-gradient(80% 60% at 50% 0,color-mix(in srgb,var(--cink) 14%,transparent),transparent),var(--cbg);color:var(--cink);padding:30px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 60px -26px rgba(0,0,0,.6),0 0 0 8px rgba(255,255,255,.18);transform:rotate(2deg);transition:background .5s,color .5s,transform .6s var(--boing);margin:0}
-.xmcard:hover{transform:rotate(1deg)}
+.xmcard:hover{transform:rotate(2deg) translateY(-2px)}
 .xmcard .xmsnow i{background:var(--cink)}
 .xmcard__logo{width:120px;height:40px;position:relative;z-index:6}
 .xmcard figcaption{position:relative;z-index:6;display:grid;gap:8px}

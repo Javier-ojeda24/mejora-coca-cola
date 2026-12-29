@@ -74,7 +74,7 @@
 .sogbtn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px 0 18px;border-radius:999px;background:var(--so-cream);color:var(--so-ink);font-size:24px;border:3px solid var(--c);transition:transform .35s var(--boing),background .25s,box-shadow .25s}
 .sogbtn i{width:24px;height:24px;border-radius:50%;background:var(--c);transition:transform .4s var(--boing)}
 .sogbtn:hover{transform:translateY(-2px);background:var(--c)}
-.sogbtn:hover i{transform:scale(1.4);background:#fff}
+.sogbtn:hover i{background:#fff}
 .sogbtn:active{transform:scale(.95)}
 .sostage{position:relative;margin-top:34px;min-height:380px;border-radius:44px;background:linear-gradient(180deg,#fff2d6 0,#ffe6b8 100%);overflow:hidden;display:flex;align-items:flex-end;padding:70px 20px 0}
 .sostage::before{content:"";position:absolute;left:-6%;right:-6%;bottom:-70px;height:120px;background:#ffd98a;border-radius:50%}
@@ -150,7 +150,7 @@
 .sorep__card:hover{box-shadow:0 36px 50px -30px rgba(60,30,0,.6)}
 .sorep__img{aspect-ratio:5/3;overflow:hidden;background:#eee}
 .sorep__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-.sorep__card:hover .sorep__img img{transform:rotate(var(--tilt))}
+
 .sorep__tx{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:30px 32px 34px;flex:1}
 .sorep__tx h3{font-size:clamp(28px,2.6vw,40px);line-height:.98}
 .sorep__tx p{font-size:17px;line-height:1.55;color:#3a302c;margin-bottom:auto}

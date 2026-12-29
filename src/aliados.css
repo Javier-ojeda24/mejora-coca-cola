@@ -62,7 +62,7 @@
 .alkeys li:hover .alkeys__ico{background:#fff;color:#0a4fd6}
 
 /* tank */
-.alsec--tank{background:radial-gradient(60% 70% at 85% 0,#0a4fd6,transparent 70%),linear-gradient(180deg,#04264d,#031b38);color:#fff;padding:120px 0 150px}
+.alsec--tank{background:linear-gradient(180deg,#04264d,#031b38);color:#fff;padding:120px 0 150px}
 .altank{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:72px;align-items:start}
 .altank__stick{position:sticky;top:90px;display:grid;justify-items:center;gap:16px}
 .altank__vessel{position:relative;width:min(100%,300px);aspect-ratio:3/4.4;border-radius:36px 36px 56px 56px;overflow:hidden;border:4px solid rgba(255,255,255,.75);background:rgba(255,255,255,.07);box-shadow:inset 0 0 40px rgba(255,255,255,.1),0 40px 60px -30px rgba(0,0,0,.7)}
@@ -89,7 +89,7 @@
 /* triple impact */
 .alflips{list-style:none;padding:0;margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;perspective:1400px}
 .alflip{display:block;width:100%;height:420px;text-align:left;color:inherit;border-radius:36px;transition:transform .45s var(--boing)}
-.alflip:hover{transform:translateY(-8px)}
+.alflip:hover{transform:translateY(-2px)}
 .alflip__in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--boing)}
 .alflip.is-flipped .alflip__in{transform:rotateY(180deg)}
 .alflip__face{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:32px;border-radius:36px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 36px 50px -34px rgba(4,38,77,.8)}
@@ -109,7 +109,7 @@
 .alflip:focus-visible{outline:3px solid #0a58ff;outline-offset:6px}
 
 /* route */
-.alsec--route{background:radial-gradient(60% 50% at 10% 0,#0a4fd6,transparent 70%),#04264d;color:#fff;padding-bottom:130px}
+.alsec--route{background:#04264d;color:#fff;padding-bottom:130px}
 .alsec--route :focus-visible{outline-color:#bfe3f5}
 .alroute{list-style:none;padding:0;margin:64px 0 0;position:relative;display:grid;gap:30px}
 .alroute__line,.alroute__fill{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;border-radius:6px;background:rgba(191,227,245,.22)}
@@ -120,11 +120,11 @@
 .alnode[data-side=l] .alnode__dot{right:-73px}
 .alnode[data-side=r] .alnode__dot{left:-73px}
 .alnode__dot i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:0;transform:scale(0);transition:opacity .3s,transform .5s var(--boing)}
-.alnode.is-lit .alnode__dot{background:#2ba8e0;border-color:#fff;transform:scale(1.2);box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.alnode.is-lit .alnode__dot{background:#2ba8e0;border-color:#fff;transform:scale(1.2)}
 .alnode.is-lit .alnode__dot i{opacity:1;transform:none}
 .alnode>button{position:relative;display:grid;gap:4px;width:100%;text-align:left;padding:22px 64px 22px 26px;border-radius:28px;background:rgba(255,255,255,.08);border:2px solid rgba(191,227,245,.25);color:#fff;transition:background .35s,border-color .35s,transform .45s var(--boing),opacity .5s}
 .alnode:not(.is-lit)>button{transform:translateY(10px)}
-.alnode>button:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+.alnode>button:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
 .alnode.is-lit>button{border-color:rgba(191,227,245,.6)}
 .alnode>button small{font-weight:800;letter-spacing:.02em;font-size:13px;color:var(--ice)}
 .alnode>button strong{font-family:var(--disp);font-weight:800;font-variation-settings:"wdth" 78,"opsz" 96;text-transform:uppercase;font-size:clamp(34px,3.6vw,54px);line-height:.95}
@@ -171,7 +171,7 @@
 .altcard:hover{transform:translateY(-2px)}
 .altcard__img{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0a4fd6}
 .altcard__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
-.altcard:hover .altcard__img img{transform:scale(1.06)}
+
 .altcard figcaption{display:grid;gap:4px;padding:26px 28px 30px;justify-items:start}
 .altcard figcaption strong{font-family:var(--disp);font-weight:800;font-variation-settings:"wdth" 78,"opsz" 96;text-transform:uppercase;font-size:clamp(32px,3vw,44px);line-height:.95}
 .altcard figcaption span:not(.sr-only){color:var(--ice);font-weight:700;margin-bottom:14px}
