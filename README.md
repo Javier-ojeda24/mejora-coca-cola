@@ -4,7 +4,7 @@ Unofficial redesign of [coca-cola.com/ar/es](https://www.coca-cola.com/ar/es), r
 It is a design concept, not a Coca-Cola product: logos, photos and copy belong to The Coca-Cola Company and are used
 here only for an internal design exercise.
 
-**Done so far:** home (product selector) and the whole **Brands** section (`/brands`, one page per brand and its sub-pages).
+**Done so far:** home (product selector), the whole **Brands** section (`/brands`, one page per brand and its sub-pages) the **Navidad** page (`/navidad`), **Juntos en Todas** (`/juntos-en-todas`), **Coca‑Cola y tus comidas** (`/coca-cola-y-tus-comidas`) **Coke Studio** (`/coke-studio`), **Social** (`/social`), **Sustentabilidad** (`/sustainability`) and **Aliados por el agua** (`/sustainability/aliados`), plus a new Christmas-and-sharing home hero.
 **Next:** the remaining sections of the official site (they currently link to coca-cola.com).
 
 ## Run it
@@ -30,6 +30,13 @@ static host without server rewrites.
 | `/brands/sprite`, `/brands/sprite/productos` | Brand page (carousel, recycling steps) and product line |
 | `/brands/powerade`, `/brands/smartwater` | Brand pages with all flavours / sizes |
 | `/brands/ades`, `/brands/ades/frutales`, `/brands/ades/semillas`, `/brands/ades/semillas/almendra`, `/brands/ades/semillas/soja` | AdeS hub and its lines |
+| `/navidad` | Christmas page: animated hero (snow, string lights), interactive toast, brand Christmas timeline (one illustrated stage per milestone), Promo Vasos (zone tabs, days left) and El Regalo Más Esperado (ended), and a share-card maker (WhatsApp / copy) |
+| `/juntos-en-todas` | Juntos en Todas campaign page: photo hero, scroll-lit manifesto, click-to-load videos (nothing from YouTube loads before the click), a "Completá la frase" rolling-phrase maker (WhatsApp / copy), animated awards counters, campaign card and social links |
+| `/coca-cola-y-tus-comidas` | "El mundo puede esperar" page: photo hero, working pause timer (ring + dimmed "pause mode"), three moment cards that download a real `.ics` calendar event and offer a WhatsApp invite, and a local-only survey |
+| `/coke-studio` | Coke Studio page: stage-style dark design, promo carousel, video lightbox (YouTube loads only after the click), a "Armá tu beat" 4-track step sequencer with synthesized WebAudio, and the artist list |
+| `/social` | "La gente es importante": SVG crowd with a "Sumá tu gesto" interaction, horizontal accordion of the four social focus areas, verified Argentina programmes (ProgramON, 5by20) and the two global report cards |
+| `/sustainability` | Sustentabilidad: tabbed pillars (water, packaging, emissions) with animated goal counters, honest goal visualisations (all global 2035 targets, drawn as goals not progress) and an accessible accordion with the official text and footnotes |
+| `/sustainability/aliados` | Aliados por el agua: water-themed hero with ripples, a tank that fills while you scroll, triple-impact flip cards, a vertical "ruta del agua" of verified projects and the allied organisations |
 | `/brands/schweppes` | Age gate (as on the official site). After confirming 18+ it shows 6 flavours with formats, built only from the public catalogue of tienda.coca-cola.com.ar (the gated official page is never accessed) |
 
 Paths mirror the official site (`/ar/es/brands/...`) so later sections can keep the same structure.
