@@ -1,0 +1,473 @@
+{
+ "coca-original": {
+  "desc": "Coca‑Cola Sabor Original es la bebida gaseosa favorita del mundo y se ha disfrutado desde 1886. Puedes encontrar Coca‑Cola Sabor Original en una variedad de presentaciones que se adaptan a cada estilo de vida y ocasión.",
+  "info": [
+   {
+    "p": "BEBIDA SIN ALCOHOL GASIFICADA DE EXTRACTOS VEGETALES."
+   },
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA CARBONATADA, AZÚCAR o JMAF, COL 150 d, ACI 338, ARO, EDU SUCRALOSA (4,3 mg/100 ml). CONTIENE CAFEÍNA."
+   },
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   },
+   {
+    "p": "Porciones por envase: X (donde X es el número que resulta de dividir: Cont. Neto (en mL)/200)."
+   }
+  ]
+ },
+ "coca-liviano": {
+  "desc": "",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA CARBONATADA, COL 150 d, ARO, EDU ASPARTAMO ( 24 mg/100) - ACESULFAME K (16 mg/100 ml) ACI 330- 338, CONS BENZOATO DE SODIO. CONTIENE CAFEÍNA. FENILCETUNÚRICOS, CONTIENE FENILALANINA."
+   }
+  ]
+ },
+ "coca-zero": {
+  "desc": "¿La mejor Coca‑Cola de todas? Gran sabor",
+  "info": [
+   {
+    "p": "BEBIDA SIN ALCOHOL DIETÉTICA GASIFICADA DE EXTRACTOS VEGETALES."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas."
+   },
+   {
+    "p": "*Valor Diario no establecido."
+   },
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA CARBONATADA, COL 150 d, ARO, ACI 338, EDU ASPARTAMO (24 mg/100 ml) - ACESULFAME K (16 mg/100 ml), CONS BENZOATO DE SODIO, ACREG 331 iii. CONTIENE CAFEÍNA. FENILCETONÚRICOS: CONTIENE FENILALANINA."
+   }
+  ]
+ },
+ "fanta-pomelo": {
+  "desc": "¡Chau rutina, hola Fanta Pomelo! Esta gaseosa te trae una explosión de sabor a pomelo. Un toque cítrico y las burbujas refrescantes de Fanta.",
+  "info": [
+   {
+    "p": "BEBIDA SIN ALCOHOL GASIFICADA CON SABOR A POMELO."
+   },
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   },
+   {
+    "p": "Ingredientes: AGUA CARBONATADA, AZÚCAR O JMAF, ACI 330, ARO, SEC 452 i, CONS BENZOATO DE SODIO, COL TARTRAZINA - 129."
+   }
+  ]
+ },
+ "fanta-naranja": {
+  "desc": "Fanta tiene toda la energía para romper con la monotonía, con esa manera DIVERTIDA que sólo Fanta tiene de lograrlo. Una inmersión de sabor que invade tus papilas gustativas y, claro, tu humor (trayéndole color). Sabores con aroma frutal y burbujas deliciosas que juntas crean una fiesta en tu boca.",
+  "info": [
+   {
+    "p": "BEBIDA SIN ALCOHOL ARTIFICIAL CON SABOR A NARANJA GASIFICADA."
+   },
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   },
+   {
+    "p": "Ingredientes: AGUA CARBONATADA, AZÚCARES, ARO, ACI 330, AC REG 331 iii, CONS BENZOATO DE SODIO, SEC 385, COL 110 - 123."
+   }
+  ]
+ },
+ "fanta-naranja-zero": {
+  "desc": "Fanta tiene toda la energía para romper con la monotonía, con esa manera DIVERTIDA que sólo Fanta tiene de lograrlo. Una inmersión de sabor que invade tus papilas gustativas y, claro, tu humor (trayéndole color). Sabores con aroma frutal y burbujas deliciosas que juntas crean una fiesta en tu boca.",
+  "info": [
+   {
+    "p": "BEBIDA SIN ALCOHOL DIETÉTICA GASIFICADA CON SABOR A NARANJA, FORTIFICADA CON VITAMINA C."
+   },
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   },
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA CARBONATADA, JUGO DE NARANJA*, ÁCIDO ASCÓRBICO. ARO, ACI 330 - 296, ACREG 331 iii, CONS SORBATO DE POTASIO - BENZOATO DE SODIO, EDU ASPARTAMO (20 mg/100 ml) - ACESULFAME K (20 mg/100 ml), COL 110, SEC 385. FENILCETONÚRICOS: CONTIENE FENILALANINA. *Aporta cantidades no significativas de azúcares."
+   }
+  ]
+ },
+ "sprite-lima": {
+  "desc": "¡Sprite ahora tiene un nuevo sabor irresistible! Con una nueva fórmula que resalta más el sabor característico a lima-limón que ya conocés.",
+  "info": [
+   {
+    "p": "AGUA CARBONATADA, AZÚCAR O JMAF, JUGO DE LIMÓN, ARO, ACREG 331 iii, CONS BENZOATO DE SODIO - SORBATO DE POTASIO, EDU ACESULFAME K (10 mg/100ml) - SUCRALOSA (3,0 mg/100ml), ACI 330."
+   },
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas."
+   },
+   {
+    "p": "**Valor Diario no establecido."
+   }
+  ]
+ },
+ "sprite-zero": {
+  "desc": "¡Sprite Zero ahora tiene un nuevo sabor irresistible! Con una nueva fórmula que resalta más el sabor característico a lima-limón que ya conocés.",
+  "info": [
+   {
+    "p": "AGUA CARBONATADA, JUGO DE LIMÓN, ACREG 331 iii, ARO, EDU ASPARTAMO (22 mg/100ml) - ACESULFAME K (14 mg/100ml) - SUCRALOSA (5,5 mg/100 ml), CONS BENZOATO DE SODIO - SORBATO DE POTASIO, ACI 330. FENILCETONÚRICOS: CONTIENE FENILALANINA. No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas."
+   },
+   {
+    "p": "**Valor Diario no establecido."
+   },
+   {
+    "p": "HEAT HAPPENS"
+   }
+  ]
+ },
+ "pwd-gold": {
+  "desc": "La bebida deportiva completa, con ION 4, que aporta los 4 electrolitos que perdes al transpirar: sodio, potasio, calcio, magnesio.",
+  "info": [
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido. Porciones por envase: X (donde X es el número que resulta de dividir: Cont. Neto (en mL/200)."
+   },
+   {
+    "p": "Ingredientes:"
+   },
+   {
+    "p": "AGUA, AZÚCAR O JMAF, CITRATO DE POTASIO, CLORURO DE SODIO, CLORURO DE MAGNESIO, CLORURO DE CALCIO, NIACINA (VITAMINA B3), FOSFATO TRIPOTÁSICO, PIRIDOXINA (VITAMINA B6), CIANOCOBALAMINA (VITAMINA B12), ACI 330, ARO, SEC 452 i - 385, COL TARTRAZINA - 133 - 129."
+   }
+  ]
+ },
+ "pwd-mountain": {
+  "desc": "La bebida deportiva completa, con ION 4, que aporta los 4 electrolitos que perdes al transpirar: sodio, potasio, calcio, magnesio.",
+  "info": [
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido"
+   },
+   {
+    "p": "Alimento líquido con 2.5% de Jugo de Limón, con 45 mg% de sodio, con 12 mg% de Potasio, con 2 mg% de calcio, con 1 mg% de magnesio, con vitaminas B3 y B6, sabor MORA."
+   },
+   {
+    "p": "Ingredientes:"
+   },
+   {
+    "p": "AGUA, AZÚCAR O JMAF, JUGO DE LIMON, CLORURO DE SODIO, CLORURO DE POTASIO, CLORURO DE MAGNESIO, CLORURO DE CALCIO, NIACINA (VITAMINA B3), PIRIDOXINA (VITAMINA B6), ACI 330, ARO, ACREG 331 iii, sec 385, COL 133."
+   }
+  ]
+ },
+ "pwd-manzana": {
+  "desc": "La bebida deportiva completa, con ION 4, que aporta los 4 electrolitos que perdes al transpirar: sodio, potasio, calcio, magnesio.",
+  "info": [
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   },
+   {
+    "p": "ALIMENTO LÍQUIDO CON 2,5% DE JUGO DE LIMÓN, CON 45 mg% DE SODIO, CON 12 mg% DE POTASIO, CON 2 mg% DE CALCIO, CON 1 mg% DE MAGNESIO, CON VITAMINAS B3 Y B6, SABOR MANZANA."
+   },
+   {
+    "p": "Ingredientes:"
+   },
+   {
+    "p": "AGUA, AZÚCAR O JMAF, JUGO DE LIMÓN, CLORURO DE SODIO, CLORURO DE POTASIO, CLORURO DE MAGNESIO, CLORURO DE CALCIO, NIACINA (VITAMINA B3), PIRIDOXINA HCl (VITAMINA B6), ACI 330, ACREG 331 iii, ARO, COL 150 d - TARTRAZINA, SEC 385."
+   }
+  ]
+ },
+ "pwd-uva": {
+  "desc": "La bebida deportiva completa, con ION 4, que aporta los 4 electrolitos que perdes al transpirar: sodio, potasio, calcio, magnesio.",
+  "info": [
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   },
+   {
+    "p": "BEBIDA SIN ALCOHOL ARTIFICIAL SABOR UVA CON 44 mg% DE POTASIO, 27 mg% DE SODIO, 1 mg% DE CALCIO, 1 mg% DE MAGNESIO, CON VITAMINAS B3, B6 Y B12."
+   },
+   {
+    "p": "Ingredientes:"
+   },
+   {
+    "p": "AGUA, AZÚCAR O JMAF, CITRATO DE POTASIO, CLORURO DE SODIO, NIACINA (VITAMINA B3), PIRIDOXINA (VITAMINA B6), CLORURO DE CALCIO, CLORURO DE MAGNESIO, FOSFATO DE POTASIO MONOBÁSICO, CIANOCOBALAMINA (VITAMINA B12), ACI 330 - 334, ACREG 296 – 331 iii, ARO, COL 133- 129."
+   }
+  ]
+ },
+ "pwd-naranja": {
+  "desc": "La bebida deportiva completa, con ION 4, que aporta los 4 electrolitos que perdes al transpirar: sodio, potasio, calcio, magnesio.",
+  "info": [
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   },
+   {
+    "p": "ALIMENTO LÍQUIDO CON 2,5% DE JUGO DE LIMÓN, CON 45 mg% DE SODIO, CON 12 mg% DE POTASIO, CON 2 mg% DE CALCIO, CON 1 mg% DE MAGNESIO, CON VITAMINAS B3 Y B6, SABOR NARANJA."
+   },
+   {
+    "p": "Ingredientes:"
+   },
+   {
+    "p": "AGUA, AZÚCAR O JMAF, JUGO DE LIMÓN, CLORURO DE SODIO, CLORURO DE POTASIO, CLORURO DE MAGNESIO, CLORURO DE CALCIO, NIACINA (VITAMINA B3), PIRIDOXINA HCl (VITAMINA B6), ACI 330, ARO, ACREG 331 iii, COL 110 - TARTRAZINA, SEC 385."
+   }
+  ]
+ },
+ "pwd-tropical": {
+  "desc": "La bebida deportiva completa, con ION 4, que aporta los 4 electrolitos que perdes al transpirar: sodio, potasio, calcio, magnesio.",
+  "info": [
+   {
+    "p": "No aporta cantidades significativas de Proteínas, Grasas Totales, Grasas Saturadas, Grasas Trans, Fibra Alimentaria."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   },
+   {
+    "p": "ALIMENTO LÍQUIDO CON 2,5% DE JUGO DE LIMÓN, CON 45 mg% DE SODIO, CON 12 mg% DE POTASIO, CON 2 mg% DE CALCIO, CON 1 mg% DE MAGNESIO, CON VITAMINAS B3 Y B6, SABOR FRUTAS TROPICALES"
+   },
+   {
+    "p": "Ingredientes:"
+   },
+   {
+    "p": "AGUA, AZÚCAR O JMAF, JUGO DE LIMÓN, CLORURO DE SODIO, CLORURO DE POTASIO, CLORURO DE MAGNESIO, CLORURO DE CALCIO, NIACINA (VITAMINA B3), PIRIDOXINA (VITAMINA B6), ARO, ACI 330, ACREG 331 iii, COL 129, SEC 385."
+   }
+  ]
+ },
+ "sw-473-singas": {
+  "desc": "Agua mineralizada artificialmente no gasificada. Inspirada en las nubes. Hidratación que se siente. Smart porque así está hecha",
+  "info": [
+   {
+    "p": "Las nubes son las heroínas no reconocidas que contienen la fuente de agua más pura de la naturaleza. Por eso nos hemos inspirado en ellas para crear smartwater®. Copiando el ciclo natural del agua, evaporamos y condensamos smartwater® para lograr la máxima pureza, y le agregamos una mezcla de electrolitos."
+   },
+   {
+    "p": "*Equivale a menos de 1 mg por 100 mL INGREDIENTES: AGUA, CLORURO DE CALCIO, CLORURO DE MAGNESIO, BICARBONATO DE POTASIO."
+   }
+  ]
+ },
+ "sw-473-congas": {
+  "desc": "Agua mineralizada artificialmente gasificada Inspirada en las nubes. Hidratación que se siente. Smart porque así está hecha",
+  "info": [
+   {
+    "p": "Las nubes son las heroínas no reconocidas que contienen la fuente de agua más pura de la naturaleza. Por eso nos hemos inspirado en ellas para crear smartwater®. Copiando el ciclo natural del agua, evaporamos y condensamos smartwater® para lograr la máxima pureza, y le agregamos una mezcla de electrolitos."
+   },
+   {
+    "p": "*Equivale a menos de 1 mg por 100 mL."
+   },
+   {
+    "p": "INGREDIENTES: AGUA CARBONATADA, CLORURO DE CALCIO, CLORURO DE MAGNESIO, BICARBONATO DE POTASIO."
+   }
+  ]
+ },
+ "sw-591-singas": {
+  "desc": "Agua mineralizada artificialmente no gasificada. Inspirada en las nubes. Hidratación que se siente. Smart porque así está hecha",
+  "info": [
+   {
+    "p": "Las nubes son las heroínas no reconocidas que contienen la fuente de agua más pura de la naturaleza. Por eso nos hemos inspirado en ellas para crear smartwater®. Copiando el ciclo natural del agua, evaporamos y condensamos smartwater® para lograr la máxima pureza, y le agregamos una mezcla de electrolitos."
+   },
+   {
+    "p": "*Equivale a menos de 1 mg por 100 mL INGREDIENTES: AGUA, CLORURO DE CALCIO, CLORURO DE MAGNESIO, BICARBONATO DE POTASIO."
+   }
+  ]
+ },
+ "sw-591-congas": {
+  "desc": "Agua mineralizada artificialmente gasificada Inspirada en las nubes. Hidratación que se siente. Smart porque así está hecha",
+  "info": [
+   {
+    "p": "Las nubes son las heroínas no reconocidas que contienen la fuente de agua más pura de la naturaleza. Por eso nos hemos inspirado en ellas para crear smartwater®. Copiando el ciclo natural del agua, evaporamos y condensamos smartwater® para lograr la máxima pureza, y le agregamos una mezcla de electrolitos."
+   },
+   {
+    "p": "*Equivale a menos de 1 mg por 100 mL."
+   },
+   {
+    "p": "INGREDIENTES: AGUA CARBONATADA, CLORURO DE CALCIO, CLORURO DE MAGNESIO, BICARBONATO DE POTASIO."
+   }
+  ]
+ },
+ "sw-991-singas": {
+  "desc": "Agua mineralizada artificialmente no gasificada. Inspirada en las nubes. Hidratación que se siente. Smart porque así está hecha",
+  "info": [
+   {
+    "p": "Las nubes son las heroínas no reconocidas que contienen la fuente de agua más pura de la naturaleza. Por eso nos hemos inspirado en ellas para crear smartwater®. Copiando el ciclo natural del agua, evaporamos y condensamos smartwater® para lograr la máxima pureza, y le agregamos una mezcla de electrolitos."
+   },
+   {
+    "p": "*Equivale a menos de 1 mg por 100 mL INGREDIENTES: AGUA, CLORURO DE CALCIO, CLORURO DE MAGNESIO, BICARBONATO DE POTASIO."
+   }
+  ]
+ },
+ "sw-1500-singas": {
+  "desc": "Agua mineralizada artificialmente no gasificada. Inspirada en las nubes. Hidratación que se siente. Smart porque así está hecha",
+  "info": [
+   {
+    "p": "Las nubes son las heroínas no reconocidas que contienen la fuente de agua más pura de la naturaleza. Por eso nos hemos inspirado en ellas para crear smartwater®. Copiando el ciclo natural del agua, evaporamos y condensamos smartwater® para lograr la máxima pureza, y le agregamos una mezcla de electrolitos."
+   },
+   {
+    "p": "*Equivale a menos de 1 mg por 100 mL INGREDIENTES: AGUA, CLORURO DE CALCIO, CLORURO DE MAGNESIO, BICARBONATO DE POTASIO."
+   }
+  ]
+ },
+ "ades-naranja": {
+  "desc": "Alimento de soja líquido dietético con jugo de naranja, fuente de vitaminas A y D, fortificado con vitaminas E, C, B1, B2, B3, B6, ácido fólico, B12 y zinc - libre de gluten. sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA, SEMILLAS DE SOJA, JUGO DE NARANJA (3%), AZÚCAR, MALTODEXTRINA, JARABE DE MAÍZ DE ALTA FRUCTOSA, CLORURO DE CALCIO, VITAMINA C, VITAMINA E, SULFATO DE ZINC, VITAMINA B3, VITAMINA A, VITAMINA B12, VITAMINA D2, VITAMINA B1, VITAMINA B6, VITAMINA B2, VITAMINA B9, ESTABILIZADORES: PECTINA CÍTRICA Y GOMA GUAR, REGULADORES DE ACIDEZ: ÁCIDO CÍTRICO Y ÁCIDO MÁLICO, AROMATIZANTES IDÉNTICOS A LOS NATURALES DE NARANJA, COLORANTES: EXTRACTO DE ANNATO Y CURCUMINA, EDULCORANTE: SUCRALOSA (15 mg/100 ml (0,015%) - 30 mg/PORCIÓN 200 ml). I.D.A.: 0 - 15 mg/kg PESO CORPORAL. CONTIENE: SOJA. PUEDE CONTENER: ALMENDRAS."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ },
+ "ades-manzana": {
+  "desc": "Alimento de soja líquido dietético con jugo de manzana, fuente de vitaminas A y D, fortificado con vitaminas E, C, B1, B2, B3, B6, ácido fólico, B12 y zinc - libre de gluten. sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA, SEMILLAS DE SOJA, JUGO DE MANZANA (3%), AZÚCAR, MALTODEXTRINA, JARABE DE MAÍZ DE ALTA FRUCTOSA, CLORURO DE CALCIO, VITAMINA C, VITAMINA E, SULFATO DE ZINC, VITAMINA B3, VITAMINA A, VITAMINA B12, VITAMINA D2, VITAMINA B1, VITAMINA B6, VITAMINA B2, VITAMINA B9, ESTABILIZADORES: PECTINA CÍTRICA Y GOMA GUAR, REGULADORES DE ACIDEZ: ÁCIDO CÍTRICO Y ÁCIDO MÁLICO, AROMATIZANTES IDÉNTICOS A LOS NATURALES DE MANZANA, EDULCORANTE: SUCRALOSA (15 mg/100 ml (0,015%) - 30 mg/PORCIÓN 200 ml). I.D.A.: 0 - 15 mg/kg PESO CORPORAL. CONTIENE: SOJA. PUEDE CONTENER: ALMENDRAS."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ },
+ "ades-durazno": {
+  "desc": "Alimento de soja líquido dietético con jugo de durazno, fuente de vitaminas A y D, fortificado con vitaminas E, C, B1, B2, B3, B6, ácido fólico, B12 y zinc - libre de gluten. sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA, SEMILLAS DE SOJA, JUGO DE DURAZNO (3%), AZÚCAR, MALTODEXTRINA, JARABE DE MAÍZ DE ALTA FRUCTOSA, CLORURO DE CALCIO, VITAMINA C, VITAMINA E, SULFATO DE ZINC, VITAMINA B3, VITAMINA A, VITAMINA B12, VITAMINA D2, VITAMINA B1, VITAMINA B6, VITAMINA B2, VITAMINA B9, ESTABILIZADORES: PECTINA CÍTRICA Y GOMA GUAR, REGULADORES DE ACIDEZ: ÁCIDO CÍTRICO Y ÁCIDO MÁLICO, AROMATIZANTES IDÉNTICOS A LOS NATURALES DE DURAZNO, COLORANTES: EXTRACTO DE ANNATTO Y ANTOCIANINAS, EDULCORANTE: SUCRALOSA (15 mg/100 ml (0,015%) - 30 mg/PORCIÓN 200 ml). I.D.A.: 0 - 15 mg/kg PESO CORPORAL. CONTIENE: SOJA. PUEDE CONTENER: ALMENDRAS."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ },
+ "ades-anana": {
+  "desc": "Alimento de soja líquido dietético con jugo de ananá, fuente de vitaminas A y D, fortificado con vitaminas E, C, B1, B2, B3, B6, ácido fólico, B12 y zinc - libre de gluten. sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA, SEMILLAS DE SOJA, JUGO DE ANANÁ (3%), MALTODEXTRINA, AZÚCAR, JARABE DE MAÍZ DE ALTA FRUCTOSA, CLORURO DE CALCIO, VITAMINA C, VITAMINA E, SULFATO DE ZINC, VITAMINA B3, VITAMINA A, VITAMINA B12, VITAMINA D2, VITAMINA B1, VITAMINA B6, VITAMINA B2, VITAMINA B9, ESTABILIZADORES: PECTINA CÍTRICA Y GOMA GUAR, REGULADOR DE ACIDEZ: ÁCIDO CÍTRICO, AROMATIZANTES IDÉNTICOS A LOS NATURALES DE ANANÁ, EDULCORANTE: SUCRALOSA (15 mg/100 ml (0,015%) - 30 mg/PORCIÓN 200 ml). I.D.A.: 0 - 15 mg/kg PESO CORPORAL. CONTIENE: SOJA. PUEDE CONTENER: ALMENDRAS."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ },
+ "ades-tropicales": {
+  "desc": "Alimento de soja líquido dietético con jugo de frutas tropicales, fuente de vitaminas A y D, fortificado con vitaminas E, C, B1, B2, B3, B6, ácido fólico, B12 y zinc - libre de gluten. sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA, SEMILLAS DE SOJA, JUGO DE FRUTAS TROPICALES (NARANJA, BANANA, MANGO, KIWI Y FRUTILLA) (3%), MALTODEXTRINA, AZÚCAR, JARABE DE MAÍZ DE ALTA FRUCTOSA, CLORURO DE CALCIO, VITAMINA C, VITAMINA E, SULFATO DE ZINC, VITAMINA B3, VITAMINA A, VITAMINA B12, VITAMINA D2, VITAMINA B1, VITAMINA B6, VITAMINA B2, VITAMINA B9, ESTABILIZADORES: PECTINA CÍTRICA Y GOMA GUAR, AROMATIZANTES IDÉNTICOS A LOS NATURALES SABOR FRUTAS TROPICALES, REGULADOR DE ACIDEZ: ÁCIDO CÍTRICO, EDULCORANTE: SUCRALOSA (15 mg/100 ml (0,015%) - 30 mg/PORCIÓN 200 ml). I.D.A.: 0 - 15 mg/kg PESO CORPORAL, COLORANTE: EXTRACTO DE ANNATTO. CONTIENE: SOJA. PUEDE CONTENER: ALMENDRAS."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ },
+ "ades-frutilla": {
+  "desc": "Alimento de soja líquido dietético sabor frutilla fortificado con vitaminas A, D, E, B6, B12, ácido fólico y calcio - libre de gluten. sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA, SEMILLAS DE SOJA, AZÚCAR, JARABE DE MAÍZ DE ALTA FRUCTOSA, CARBONATO DE CALCIO, SAL, VITAMINA E, SULFATO DE ZINC, VITAMINA A, VITAMINA B12, VITAMINA D2, VITAMINA B6, VITAMINA B9, AROMATIZANTE IDÉNTICO AL NATURAL, ESPESANTE: GOMA GELLAN, COLORANTE: BETA-CAROTENO, ESTABILIZADOR: GOMA XÁNTICA, EDULCORANTE: SUCRALOSA (10 mg/100 ml (0,010%) - 20 mg/PORCIÓN 200 ml). INGESTA DIARIA ADMISIBLE I.D.A.: 0 - 15 mg/kg PESO CORPORAL , EMULSIONANTE: LECITINA DE SOJA. CONTIENE: SOJA. PUEDE CONTENER: ALMENDRAS."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ },
+ "ades-almendra": {
+  "desc": "Alimento líquido a base de pasta de almendras, fortificado con vitaminas A, D, E, B6, B12, ácido fólico y calcio - libre de gluten. sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "INGREDIENTES: AGUA, PASTA DE ALMENDRAS (2%), AZÚCAR, JARABE DE MAÍZ DE ALTA FRUCTOSA, MALTODEXTRINA, CARBONATO DE CALCIO, SAL, VITAMINA E, SULFATO DE ZINC, VITAMINA A, VITAMINA B12, VITAMINA D2, VITAMINA B6, VITAMINA B9, AROMATIZANTES IDÉNTICOS A LOS NATURALES, EMULSIONANTE: LECITINA DE GIRASOL, ESTABILIZADOR: GOMA XÁNTICA, ESPESANTE: GOMA GELLAN, ANTIOXIDANTE: D-ALFA TOCOFEROL. CONTIENE: ALMENDRAS. PUEDE CONTENER: SOJA."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ },
+ "ades-almendra-sin": {
+  "desc": "Alimento líquido a base de almendras, fuente de vitaminas A, D, E, B6, B12, ácido fólico y calcio - libre de gluten. sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "INGREDIENTES: AGUA, ALMENDRAS EN PASTA (2%), MALTODEXTRINA, MINERALES (CALCIO Y ZINC), SAL, VITAMINAS (E, B6, A, ÁCIDO FÓLICO, D2 y B12), AROMATIZANTES IDÉNTICOS A LOS NATURALES, EMULSIONANTE: LECITINA DE GIRASOL, ESTABILIZADOR: GOMA XÁNTICA, ESPESANTE: GOMA GELLAN . CONTIENE: ALMENDRAS. PUEDE CONTENER: SOJA"
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ },
+ "ades-almendra-vainilla": {
+  "desc": "Alimento líquido a base de almendras, fuente de vitaminas A, D, E, B6, B12, ácido fólico y calcio - libre de gluten. Sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA, ALMENDRAS EN PASTA (2%), AZÚCAR, JARABE DE MAÍZ DE ALTA FRUCTOSA, MALTODEXTRINA, MINERALES (CALCIO Y ZINC), SAL, VITAMINAS (E, B6, A, ÁCIDO FÓLICO, D2 y B12), AROMATIZANTES IDÉNTICOS A LOS NATURALES SABOR VAINILLA, EMULSIONANTE: LECITINA DE GIRASOL, ESTABILIZADOR: GOMA XÁNTICA, ESPESANTE: GOMA GELLAN. CONTIENE: ALMENDRAS. PUEDE CONTENER: SOJA."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ },
+ "ades-soja": {
+  "desc": "Alimento de soja líquido fortificado con vitaminas A, C, D, E, B2, B6, B12, ácido fólico y calcio - libre de gluten. Sin TACC.",
+  "info": [
+   {
+    "h": "Ingredientes"
+   },
+   {
+    "p": "AGUA, SEMILLAS DE SOJA, AZÚCAR, JARABE DE MAÍZ DE ALTA FRUCTOSA, CARBONATO DE CALCIO, SAL, VITAMINA C, VITAMINA E, SULFATO DE ZINC, VITAMINA A, VITAMINA B12, VITAMINA D3, VITAMINA B2, VITAMINA B6, VITAMINA B9, AROMATIZANTES IDÉNTICOS A LOS NATURALES, ESPESANTE: GOMA GELLAN, ESTABILIZADOR: GOMA XÁNTICA, EMULSIONANTE: LECITINA DE SOJA. CONTIENE: SOJA. PUEDE CONTENER: ALMENDRAS."
+   },
+   {
+    "p": "*% Valores Diarios con base a una dieta de 2.000 kcal u 8.400 kJ. Sus valores diarios pueden ser mayores o menores dependiendo de sus necesidades energéticas. **Valor Diario no establecido."
+   }
+  ]
+ }
+}
